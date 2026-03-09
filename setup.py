@@ -3,12 +3,12 @@ from setuptools import setup, find_packages
 setup(
     name="PureEpsilon",  # Package name
     version="0.1.0",     # Initial version
-    author="Your Name",
-    author_email="your.email@example.com",
+    author="Shyama Charan Mandal",
+    author_email="smandal@stanford.edu",
     description="A Python package for analyzing surface and total energy data of metals",
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/PureEpsilon",
+    url="https://github.com/shyamamandal/PureEpsilon",
     packages=find_packages(),  # Automatically find packages under PureEpsilon/
     python_requires=">=3.8",
     install_requires=[
