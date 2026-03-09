@@ -1,5 +1,3 @@
-# PureEpsilon/data_loaders.py
-
 from .base_loader import BaseDataLoader
 import os
 
