@@ -4,7 +4,7 @@ setup(
     name="PureEpsilon",
     version="0.1",
     packages=find_packages(),
-    include_package_data=True,  # important
+    include_package_data=True,  # crucial to include non-Python files
     package_data={
         "PureEpsilon": [
             "Necessary_files/Absolute_SE_error/*.dat",
@@ -19,4 +19,9 @@ setup(
             "Necessary_files/Total_energy_predicted_all_surfaces/*.dat",
         ],
     },
+    install_requires=[
+        "numpy",
+        # add any other dependencies here
+    ],
+    python_requires=">=3.8",
 )
