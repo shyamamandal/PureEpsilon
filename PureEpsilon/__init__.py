@@ -1,3 +1,5 @@
+# PureEpsilon/__init__.py
+
 from .data_loaders import (
     AbsoluteSEError,
     AbsoluteErrorNormalized,
@@ -10,3 +12,6 @@ from .data_loaders import (
     TotalEnergyPredicted,
     TotalEnergyPredictedAll,
 )
+
+# Optional: version info
+__version__ = "0.1.0"
