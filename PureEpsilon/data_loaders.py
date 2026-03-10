@@ -10,7 +10,7 @@ class AbsoluteSEError(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Absolute_SE_error"
+            base_path = Path.cwd() / "Necessary_files" / "Absolute_SE_error"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -31,7 +31,7 @@ class AbsoluteErrorNormalized(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Absolute_error_normalized"
+            base_path = Path.cwd() / "Necessary_files" / "Absolute_error_normalized"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -62,7 +62,7 @@ class Bounds(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Bounds"
+            base_path = Path.cwd() / "Necessary_files" / "Bounds"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -92,7 +92,7 @@ class EpsilonDat(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Epsilon_dat"
+            base_path = Path.cwd() / "Necessary_files" / "Epsilon_dat"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -122,7 +122,7 @@ class SurfaceEnergy(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Surface_energy"
+            base_path = Path.cwd() / "Necessary_files" / "Surface_energy"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -151,7 +151,7 @@ class SurfaceEnergyPredicted(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Surface_energy_predicted"
+            base_path = Path.cwd() / "Necessary_files" / "Surface_energy_predicted"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -180,7 +180,7 @@ class SurfaceEnergyPredictedAll(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Surface_energy_predicted_all_surfaces"
+            base_path = Path.cwd() / "Necessary_files" / "Surface_energy_predicted_all_surfaces"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -209,7 +209,7 @@ class TotalEnergy(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Total_energy"
+            base_path = Path.cwd() / "Necessary_files" / "Total_energy"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -238,7 +238,7 @@ class TotalEnergyPredicted(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Total_energy_predicted"
+            base_path = Path.cwd() / "Necessary_files" / "Total_energy_predicted"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -267,7 +267,7 @@ class TotalEnergyPredictedAll(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
             package_root = Path(PureEpsilon.__file__).parent
-            base_path = package_root / "Necessary_files" / "Total_energy_predicted_all_surfaces"
+            base_path = Path.cwd() / "Necessary_files" / "Total_energy_predicted_all_surfaces"
         super().__init__(str(base_path))
 
     def load(self, metal):
