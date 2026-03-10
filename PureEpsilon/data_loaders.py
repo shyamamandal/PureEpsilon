@@ -14,7 +14,7 @@ class AbsoluteErrorNormalized(BaseDataLoader):
         super().__init__("NecessaryFiles/Absolute_error_normalized")
 
     def load(self, metal):
-        return self.load_file(f"{metal}_absolute_error_normalized.dat")
+        return self.load_file(f"{metal}_normalized_absolute_error.dat")
 
 
 class Bounds(BaseDataLoader):
@@ -22,7 +22,7 @@ class Bounds(BaseDataLoader):
         super().__init__("NecessaryFiles/Bounds")
 
     def load(self, metal):
-        return self.load_file(f"{metal}_bounds.dat")
+        return self.load_file(f"MAE_{metal}.dat")
 
 
 class EpsilonDat(BaseDataLoader):
@@ -30,7 +30,7 @@ class EpsilonDat(BaseDataLoader):
         super().__init__("NecessaryFiles/Epsilon_dat")
 
     def load(self, metal):
-        return self.load_file(f"{metal}_epsilon.dat")
+        return self.load_file(f"Epsilon_Cons_{metal}.dat")
 
 
 class SurfaceEnergy(BaseDataLoader):
@@ -38,7 +38,7 @@ class SurfaceEnergy(BaseDataLoader):
         super().__init__("NecessaryFiles/Surface_energy")
 
     def load(self, metal):
-        return self.load_file(f"{metal}_surface_energy.dat")
+        return self.load_file(f"{metal}_SE.dat")
 
 
 class SurfaceEnergyPredicted(BaseDataLoader):
@@ -46,7 +46,7 @@ class SurfaceEnergyPredicted(BaseDataLoader):
         super().__init__("NecessaryFiles/Surface_energy_predicted")
 
     def load(self, metal):
-        return self.load_file(f"{metal}_surface_energy_predicted.dat")
+        return self.load_file(f"{metal}_predicted_SE.dat")
 
 
 class SurfaceEnergyPredictedAll(BaseDataLoader):
@@ -54,7 +54,7 @@ class SurfaceEnergyPredictedAll(BaseDataLoader):
         super().__init__("NecessaryFiles/Surface_energy_predicted_all_surfaces")
 
     def load(self, metal):
-        return self.load_file(f"{metal}_surface_energy_predicted_all.dat")
+        return self.load_file(f"{metal}_predicted_SE_all.dat")
 
 
 class TotalEnergy(BaseDataLoader):
@@ -62,7 +62,7 @@ class TotalEnergy(BaseDataLoader):
         super().__init__("NecessaryFiles/Total_energy")
 
     def load(self, metal):
-        return self.load_file(f"{metal}_total_energy.dat")
+        return self.load_file(f"{metal}_E.dat")
 
 
 class TotalEnergyPredicted(BaseDataLoader):
@@ -70,7 +70,7 @@ class TotalEnergyPredicted(BaseDataLoader):
         super().__init__("NecessaryFiles/Total_energy_predicted")
 
     def load(self, metal):
-        return self.load_file(f"{metal}_total_energy_predicted.dat")
+        return self.load_file(f"{metal}_predicted_E.dat")
 
 
 class TotalEnergyPredictedAll(BaseDataLoader):
@@ -78,4 +78,4 @@ class TotalEnergyPredictedAll(BaseDataLoader):
         super().__init__("NecessaryFiles/Total_energy_predicted_all_surfaces")
 
     def load(self, metal):
-        return self.load_file(f"{metal}_total_energy_predicted_all.dat")
+        return self.load_file(f"{metal}_predicted_E_all.dat")
