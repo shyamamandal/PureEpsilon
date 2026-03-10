@@ -1,3 +1,10 @@
-include README.md
-include LICENSE
-recursive-include PureEpsilon/NecessaryFiles *
+include PureEpsilon/Necessary_files/Absolute_SE_error/*.dat
+include PureEpsilon/Necessary_files/Absolute_error_normalized/*.dat
+include PureEpsilon/Necessary_files/Bounds/*.dat
+include PureEpsilon/Necessary_files/Epsilon_dat/*.dat
+include PureEpsilon/Necessary_files/Surface_energy/*.dat
+include PureEpsilon/Necessary_files/Surface_energy_predicted/*.dat
+include PureEpsilon/Necessary_files/Surface_energy_predicted_all_surfaces/*.dat
+include PureEpsilon/Necessary_files/Total_energy/*.dat
+include PureEpsilon/Necessary_files/Total_energy_predicted/*.dat
+include PureEpsilon/Necessary_files/Total_energy_predicted_all_surfaces/*.dat
