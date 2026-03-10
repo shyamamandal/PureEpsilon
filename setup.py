@@ -4,7 +4,7 @@ setup(
     name="PureEpsilon",
     version="0.1",
     packages=find_packages(),
-    include_package_data=True,  # <-- important
+    include_package_data=True,  # important
     package_data={
         "PureEpsilon": [
             "Necessary_files/Absolute_SE_error/*.dat",
