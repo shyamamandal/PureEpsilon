@@ -4,12 +4,12 @@ from pathlib import Path
 import PureEpsilon
 from .base_loader import BaseDataLoader
 
-
 # ------------------------ Absolute SE Error ------------------------
 class AbsoluteSEError(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Absolute_SE_error"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Absolute_SE_error"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -29,7 +29,8 @@ class AbsoluteSEError(BaseDataLoader):
 class AbsoluteErrorNormalized(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Absolute_error_normalized"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Absolute_error_normalized"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -59,7 +60,8 @@ class AbsoluteErrorNormalized(BaseDataLoader):
 class Bounds(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Bounds"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Bounds"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -89,7 +91,8 @@ class Bounds(BaseDataLoader):
 class EpsilonDat(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Epsilon_dat"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Epsilon_dat"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -119,7 +122,8 @@ class EpsilonDat(BaseDataLoader):
 class SurfaceEnergy(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Surface_energy"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Surface_energy"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -148,7 +152,8 @@ class SurfaceEnergy(BaseDataLoader):
 class SurfaceEnergyPredicted(SurfaceEnergy):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Surface_energy_predicted"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Surface_energy_predicted"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -167,7 +172,8 @@ class SurfaceEnergyPredicted(SurfaceEnergy):
 class SurfaceEnergyPredictedAll(SurfaceEnergyPredicted):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Surface_energy_predicted_all_surfaces"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Surface_energy_predicted_all_surfaces"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -180,14 +186,14 @@ class SurfaceEnergyPredictedAll(SurfaceEnergyPredicted):
                     continue
                 parts = line.split()
                 data.append([parts[0], float(parts[1])])
-        return data
 
 
 # ------------------------ Total Energy ------------------------
 class TotalEnergy(BaseDataLoader):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Total_energy"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Total_energy"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -215,7 +221,8 @@ class TotalEnergy(BaseDataLoader):
 class TotalEnergyPredicted(TotalEnergy):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Total_energy_predicted"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Total_energy_predicted"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -228,13 +235,13 @@ class TotalEnergyPredicted(TotalEnergy):
                     continue
                 surface, value = line.split(":")
                 data.append([surface.strip(), float(value.strip())])
-        return data
 
 
 class TotalEnergyPredictedAll(TotalEnergyPredicted):
     def __init__(self, base_path=None):
         if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Total_energy_predicted_all_surfaces"
+            package_root = Path(PureEpsilon.__file__).parent
+            base_path = package_root / "Necessary_files" / "Total_energy_predicted_all_surfaces"
         super().__init__(str(base_path))
 
     def load(self, metal):
@@ -247,4 +254,3 @@ class TotalEnergyPredictedAll(TotalEnergyPredicted):
                     continue
                 surface, value = line.split(":")
                 data.append([surface.strip(), float(value.strip())])
-        return data
