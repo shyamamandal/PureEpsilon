@@ -25,12 +25,6 @@ class SurfaceEnergyLoader:
 
 
 class AbsoluteSEErrorLoader:
-    """
-    Loader for Absolute Surface Energy Errors.
-    Reads files from:
-        PureEpsilon/Necessary_files/Absolute_SE_error/
-    Each file should be named <Metal>_absolute_SE_error.dat
-    """
 
     def __init__(self):
         self.data_dir = files("PureEpsilon.Necessary_files.Absolute_SE_error")
