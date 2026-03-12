@@ -1,40 +1,66 @@
-# PureEpsilon/data_loaders.py
-import os
-from pathlib import Path
-import PureEpsilon
-from .base_loader import BaseDataLoader
+import numpy as np
+from importlib.resources import files
 
-# ------------------------ Absolute SE Error ------------------------
-class AbsoluteSEError(BaseDataLoader):
-    def __init__(self, base_path=None):
-        if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Absolute_SE_error"
-        super().__init__(str(base_path))
+class SurfaceEnergyLoader:
+    """
+    Loader for Surface Energy data files.
 
-    def load(self, metal):
-        return self.load_file(f"{metal}_absolute_SE_error.dat")
+    Reads files from:
+        PureEpsilon/Necessary_files/Surface_energy/
 
-    def print_table(self, metal, num_rows=None):
-        data = self.load(metal)
-        print(f"\nSurface SE differences for {metal}:\n")
-        print(f"{'Surface (hkl)':<10} | {'|SE_DFT - SE_predicted| (meV/Å^2)':>25}")
-        print("-" * 50)
-        rows_to_print = data if num_rows is None else list(data.items())[:num_rows]
-        for surface, value in rows_to_print:
-            print(f"{surface:<10} | {value:>25.8f}")
-
-# ------------------------ Absolute Error Normalized ------------------------
-class AbsoluteErrorNormalized(BaseDataLoader):
-    def __init__(self, base_path=None):
-        if base_path is None:
-            base_path = Path(PureEpsilon.__file__).parent / "Necessary_files" / "Absolute_error_normalized"
-        super().__init__(str(base_path))
+    Each file should be named <Metal>_SE.dat
+    """
+    def __init__(self):
+        # Locate the folder inside the installed package
+        self.data_dir = files("PureEpsilon.Necessary_files.Surface_energy")
 
     def load(self, metal):
-        path = os.path.join(self.folder_path, f"{metal}_normalized_absolute_error.dat")
-        data = []
-        with open(path, "r") as f:
-            for line in f.readlines()[1:]:
+        """
+        Load surface energy data for a given metal.
+
+        Parameters
+        ----------
+        metal : str
+            Symbol of the metal, e.g., 'Ag', 'Pt'.
+
+        Returns
+        -------
+        dict
+            {
+                'metal': metal symbol,
+                'hkl': list of surface indices (str),
+                'surface_energy': np.array of surface energies (float)
+            }
+        """
+        file_path = self.data_dir / f"{metal}_SE.dat"
+
+        if not file_path.is_file():
+            raise FileNotFoundError(f"Surface energy file not found for {metal}")
+
+        hkl = []
+        energy = []
+
+        with open(file_path, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue  # skip empty or comment lines
+
+                parts = line.split()
+                hkl.append(parts[0])
+                energy.append(float(parts[1]))
+
+        return {"metal": metal, "hkl": hkl, "surface_energy": np.array(energy)}
+
+    def list_metals(self):
+        """
+        Return a sorted list of available metals.
+        """
+        metals = []
+        for f in self.data_dir.iterdir():
+            if f.name.endswith("_SE.dat"):
+                metals.append(f.name.replace("_SE.dat", ""))
+        return sorted(metals)            for line in f.readlines()[1:]:
                 line = line.strip()
                 if not line:
                     continue
