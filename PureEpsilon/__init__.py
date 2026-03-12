@@ -1,8 +1,7 @@
 from .data_loaders import SurfaceEnergyLoader
 
-# create a single loader instance
+# single loader instance
 _surface_loader = SurfaceEnergyLoader()
-
 
 def load_surface_energy(metal):
     """
@@ -10,11 +9,10 @@ def load_surface_energy(metal):
 
     Example
     -------
-    >>> import pureepsilon
-    >>> data = pureepsilon.load_surface_energy("Pt")
+    >>> import PureEpsilon
+    >>> data = PureEpsilon.load_surface_energy("Pt")
     """
     return _surface_loader.load(metal)
-
 
 def available_metals():
     """
