@@ -13,7 +13,8 @@ class SurfaceEnergyLoader:
         with open(file_path, "r") as f:
             for line in f:
                 line = line.strip()
-                if not line or line.startswith("#"): continue
+                if not line or line.startswith("#"):
+                    continue
                 parts = line.split()
                 hkl.append(parts[0])
                 energy.append(float(parts[1]))
@@ -25,7 +26,6 @@ class SurfaceEnergyLoader:
 
 
 class AbsoluteSEErrorLoader:
-
     def __init__(self):
         self.data_dir = files("PureEpsilon.Necessary_files.Absolute_SE_error")
 
