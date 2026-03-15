@@ -87,10 +87,6 @@ class AbsoluteSENormalizedErrorLoader:
         return sorted(metals)
 
 
-
-import numpy as np
-from importlib.resources import files
-
 class EpsilonDataLoader:
     def __init__(self):
         self.data_dir = files("PureEpsilon.Necessary_files.Epsilon_dat")
@@ -102,7 +98,7 @@ class EpsilonDataLoader:
         ]
 
     def load(self, metal):
-        file_path = self.data_dir / f"{metal}_epsilon.dat"
+        file_path = self.data_dir / f"Epsilon_Cons_{metal}.dat"
         if not file_path.is_file():
             raise FileNotFoundError(f"Epsilon file not found for {metal}")
 
