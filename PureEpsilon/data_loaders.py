@@ -88,26 +88,40 @@ class AbsoluteSENormalizedErrorLoader:
 
 
 
+import numpy as np
+from importlib.resources import files
+
 class EpsilonDataLoader:
     def __init__(self):
         self.data_dir = files("PureEpsilon.Necessary_files.Epsilon_dat")
 
+        # fixed surface order corresponding to file rows
+        self.surface_labels = [
+            "1-5", "6", "7", "8", "9", "10",
+            "12-bulk", "12-subsurface"
+        ]
+
     def load(self, metal):
         file_path = self.data_dir / f"{metal}_epsilon.dat"
         if not file_path.is_file():
-            raise FileNotFoundError(f"Epsilon data file not found for {metal}")
+            raise FileNotFoundError(f"Epsilon file not found for {metal}")
 
-        hkl, epsilon = [], []
+        epsilon = []
+
         with open(file_path, "r") as f:
             for line in f:
                 line = line.strip()
-                if not line or line.startswith("#"):
+                if not line:
                     continue
-                parts = line.split()
-                hkl.append(parts[0])
-                epsilon.append(float(parts[1]))
+                epsilon.append(float(line))
 
-        return {"metal": metal, "hkl": hkl, "epsilon": np.array(epsilon)}
+        hkl = self.surface_labels[:len(epsilon)]
+
+        return {
+            "metal": metal,
+            "hkl": hkl,
+            "epsilon": np.array(epsilon)
+        }
 
     def list_metals(self):
         metals = [
