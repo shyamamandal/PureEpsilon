@@ -62,12 +62,17 @@ class AbsoluteSENormalizedErrorLoader:
             raise FileNotFoundError(f"Absolute normalized SE error file not found for {metal}")
 
         hkl, error = [], []
+
         with open(file_path, "r") as f:
             for line in f:
                 line = line.strip()
-                if not line or line.startswith("#"):
+
+                if not line or line.startswith("#") or line.startswith("Label"):
                     continue
+
+                line = line.replace(":", "")
                 parts = line.split()
+
                 hkl.append(parts[0])
                 error.append(float(parts[1]))
 
@@ -75,11 +80,12 @@ class AbsoluteSENormalizedErrorLoader:
 
     def list_metals(self):
         metals = [
-            f.name.replace("_normalized_absolute_error.dat", "")
+            f.name.replace("_normalized_absolute_error.dat","")
             for f in self.data_dir.iterdir()
             if f.name.endswith("_normalized_absolute_error.dat")
         ]
         return sorted(metals)
+
 
 
 class EpsilonDataLoader:
