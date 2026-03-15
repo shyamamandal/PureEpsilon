@@ -1,9 +1,10 @@
-from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader, AbsoluteSENormalizedErrorLoader
+from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader, AbsoluteSENormalizedErrorLoader, EpsilonDataLoader
 
 # Initialize loaders
 _surface_loader = SurfaceEnergyLoader()
 _abs_error_loader = AbsoluteSEErrorLoader()
 _norm_abs_error_loader = AbsoluteSENormalizedErrorLoader()
+_epsilon_loader = EpsilonDataLoader()
 
 
 # -------- Surface energy functions --------
@@ -64,3 +65,23 @@ def show_normalized_absolute_SE_error(metal):
     print("-" * 47)
     for s, e in zip(hkl, error):
         print(f"{s:<10} {e:>35.6f}")
+
+
+# -------- Epsilon data show functions --------
+def load_epsilon(metal):
+    return _epsilon_loader.load(metal)
+
+
+def available_metals_epsilon():
+    return _epsilon_loader.list_metals()
+
+
+def show_epsilon(metal):
+    data = _epsilon_loader.load(metal)
+    hkl = data["hkl"]
+    epsilon = data["epsilon"]
+
+    print(f"{'Surface':<10} {'Epsilon Value':>20}")
+    print("-" * 32)
+    for s, e in zip(hkl, epsilon):
+        print(f"{s:<10} {e:>20.6f}")
