@@ -50,3 +50,35 @@ class AbsoluteSEErrorLoader:
         metals = [f.name.replace("_absolute_SE_error.dat","") 
                   for f in self.data_dir.iterdir() if f.name.endswith("_absolute_SE_error.dat")]
         return sorted(metals)
+
+
+class AbsoluteSENormalizedErrorLoader:
+    def __init__(self):
+        self.data_dir = files("PureEpsilon.Necessary_files.Absolute_error_normalized")
+
+    def load(self, metal):
+        file_path = self.data_dir / f"{metal}_normalized_absolute_error.dat"
+        if not file_path.is_file():
+            raise FileNotFoundError(f"Absolute normalized SE error file not found for {metal}")
+
+        hkl, error = [], []
+        with open(file_path, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split()
+                hkl.append(parts[0])
+                error.append(float(parts[1]))
+
+        return {"metal": metal, "hkl": hkl, "normalized_absolute_SE_error": np.array(error)}
+
+    def list_metals(self):
+        metals = [
+            f.name.replace("_normalized_absolute_error.dat", "")
+            for f in self.data_dir.iterdir()
+            if f.name.endswith("_normalized_absolute_error.dat")
+        ]
+        return sorted(metals)
+
+
