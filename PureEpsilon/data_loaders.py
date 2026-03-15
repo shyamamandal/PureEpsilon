@@ -82,3 +82,31 @@ class AbsoluteSENormalizedErrorLoader:
         return sorted(metals)
 
 
+class EpsilonDataLoader:
+    def __init__(self):
+        self.data_dir = files("PureEpsilon.Necessary_files.Epsilon_dat")
+
+    def load(self, metal):
+        file_path = self.data_dir / f"{metal}_epsilon.dat"
+        if not file_path.is_file():
+            raise FileNotFoundError(f"Epsilon data file not found for {metal}")
+
+        hkl, epsilon = [], []
+        with open(file_path, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split()
+                hkl.append(parts[0])
+                epsilon.append(float(parts[1]))
+
+        return {"metal": metal, "hkl": hkl, "epsilon": np.array(epsilon)}
+
+    def list_metals(self):
+        metals = [
+            f.name.replace("_epsilon.dat", "")
+            for f in self.data_dir.iterdir()
+            if f.name.endswith("_epsilon.dat")
+        ]
+        return sorted(metals)
