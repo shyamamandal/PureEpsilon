@@ -1,11 +1,13 @@
-from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader
+from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader, AbsoluteSENormalizedErrorLoader
 
+# Initialize loaders
 _surface_loader = SurfaceEnergyLoader()
 _abs_error_loader = AbsoluteSEErrorLoader()
+_norm_abs_error_loader = AbsoluteSENormalizedErrorLoader()
 
 
+# -------- Surface energy functions --------
 def load_surface_energy(metal):
-    
     return _surface_loader.load(metal)
 
 
@@ -19,11 +21,12 @@ def show_surface_energy(metal):
     energy = data["surface_energy"]
 
     print(f"{'Surface':<10} {'Surface Energy (meV/Å²)':>25}")
-    print("-"*37)
+    print("-" * 37)
     for s, e in zip(hkl, energy):
         print(f"{s:<10} {e:>25.6f}")
 
 
+# -------- Absolute SE error functions --------
 def load_absolute_SE_error(metal):
     return _abs_error_loader.load(metal)
 
@@ -38,6 +41,26 @@ def show_absolute_SE_error(metal):
     error = data["absolute_SE_error"]
 
     print(f"{'Surface':<10} {'|SE_DFT - SE_predicted| (meV/Å²)':>35}")
-    print("-"*47)
+    print("-" * 47)
+    for s, e in zip(hkl, error):
+        print(f"{s:<10} {e:>35.6f}")
+
+
+# -------- Normalized Absolute SE error functions --------
+def load_normalized_absolute_SE_error(metal):
+    return _norm_abs_error_loader.load(metal)
+
+
+def available_metals_normalized_absolute_SE_error():
+    return _norm_abs_error_loader.list_metals()
+
+
+def show_normalized_absolute_SE_error(metal):
+    data = _norm_abs_error_loader.load(metal)
+    hkl = data["hkl"]
+    error = data["normalized_absolute_SE_error"]
+
+    print(f"{'Surface':<10} {'|Normalized SE Error| (meV/Å²)':>35}")
+    print("-" * 47)
     for s, e in zip(hkl, error):
         print(f"{s:<10} {e:>35.6f}")
