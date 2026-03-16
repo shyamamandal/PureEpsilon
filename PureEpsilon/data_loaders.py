@@ -118,11 +118,11 @@ class EpsilonDataLoader:
             "hkl": hkl,
             "epsilon": np.array(epsilon)
         }
-
     def list_metals(self):
         metals = [
-            f.name.replace("_epsilon.dat", "")
+            f.name.replace("Epsilon_Cons_", "").replace(".dat", "")
             for f in self.data_dir.iterdir()
-            if f.name.endswith("_epsilon.dat")
+            if f.name.startswith("Epsilon_Cons_") and f.name.endswith(".dat")
         ]
         return sorted(metals)
+    
