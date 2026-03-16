@@ -207,3 +207,97 @@ class SurfaceEnergyPredictedAllSurfacesLoader:
         ]
 
         return sorted(metals)
+
+
+# ---------------- Total Energy Loaders ----------------
+
+class TotalEnergyLoader:
+    def __init__(self):
+        self.data_dir = files("PureEpsilon.Necessary_files.Total_energy")
+
+    def load(self, metal):
+        file_path = self.data_dir / f"{metal}_E.dat"
+        if not file_path.is_file():
+            raise FileNotFoundError(f"Total energy file not found for {metal}")
+
+        hkl, energy = [], []
+        with open(file_path, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                # split on colon
+                parts = line.split(":")
+                hkl.append(parts[0].strip())
+                energy.append(float(parts[1].strip()))
+        return {"metal": metal, "hkl": hkl, "total_energy": np.array(energy)}
+
+    def list_metals(self):
+        metals = [
+            f.name.replace("_E.dat", "")
+            for f in self.data_dir.iterdir()
+            if f.name.endswith("_E.dat")
+        ]
+        return sorted(metals)
+
+
+class PredictedTotalEnergyLoader:
+    def __init__(self):
+        self.data_dir = files("PureEpsilon.Necessary_files.Total_energy_predicted")
+
+    def load(self, metal):
+        file_path = self.data_dir / f"{metal}_predicted_E.dat"
+        if not file_path.is_file():
+            raise FileNotFoundError(f"Predicted total energy file not found for {metal}")
+
+        hkl, energy = [], []
+        with open(file_path, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split(":")
+                hkl.append(parts[0].strip())
+                energy.append(float(parts[1].strip()))
+        return {"metal": metal, "hkl": hkl, "predicted_total_energy": np.array(energy)}
+
+    def list_metals(self):
+        metals = [
+            f.name.replace("_predicted_E.dat", "")
+            for f in self.data_dir.iterdir()
+            if f.name.endswith("_predicted_E.dat")
+        ]
+        return sorted(metals)
+
+
+class TotalEnergyPredictedAllSurfacesLoader:
+    def __init__(self):
+        self.data_dir = files("PureEpsilon.Necessary_files.Total_energy_predicted_all_surfaces")
+
+    def load(self, metal):
+        file_path = self.data_dir / f"{metal}_predidted_E_all.dat"
+        if not file_path.is_file():
+            raise FileNotFoundError(f"Predicted total energy (all surfaces) file not found for {metal}")
+
+        hkl, energy = [], []
+        with open(file_path, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split(":")
+                hkl.append(parts[0].strip())
+                energy.append(float(parts[1].strip()))
+        return {
+            "metal": metal,
+            "hkl": hkl,
+            "total_energy_predicted_all_surfaces": np.array(energy)
+        }
+
+    def list_metals(self):
+        metals = [
+            f.name.replace("_predicted_E_all.dat", "")
+            for f in self.data_dir.iterdir()
+            if f.name.endswith("_predicted_E_all.dat")
+        ]
+        return sorted(metals)
