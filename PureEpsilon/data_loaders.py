@@ -59,7 +59,7 @@ class AbsoluteSENormalizedErrorLoader:
     def load(self, metal):
         file_path = self.data_dir / f"{metal}_normalized_absolute_error.dat"
         if not file_path.is_file():
-            raise FileNotFoundError(f"Absolute normalized total energy error file not found for {metal}")
+            raise FileNotFoundError(f"Absolute normalized SE error file not found for {metal}")
 
         hkl, error = [], []
 
@@ -76,7 +76,7 @@ class AbsoluteSENormalizedErrorLoader:
                 hkl.append(parts[0])
                 error.append(float(parts[1]))
 
-        return {"metal": metal, "hkl": hkl, "normalized_absolute_energy_error": np.array(error)}
+        return {"metal": metal, "hkl": hkl, "normalized_absolute_SE_error": np.array(error)}
 
     def list_metals(self):
         metals = [
