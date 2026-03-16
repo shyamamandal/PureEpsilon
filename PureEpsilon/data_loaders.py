@@ -275,7 +275,7 @@ class TotalEnergyPredictedAllSurfacesLoader:
         self.data_dir = files("PureEpsilon.Necessary_files.Total_energy_predicted_all_surfaces")
 
     def load(self, metal):
-        file_path = self.data_dir / f"{metal}_predidted_E_all.dat"
+        file_path = self.data_dir / f"{metal}_predicted_E_all.dat"
         if not file_path.is_file():
             raise FileNotFoundError(f"Predicted total energy (all surfaces) file not found for {metal}")
 
