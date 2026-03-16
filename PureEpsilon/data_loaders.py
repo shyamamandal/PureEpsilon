@@ -162,3 +162,48 @@ class PredictedSurfaceEnergyLoader:
             if f.name.endswith("_predicted_SE.dat")
         ]
         return sorted(metals)
+
+import numpy as np
+from importlib.resources import files
+
+
+class SurfaceEnergyPredictedAllSurfacesLoader:
+    def __init__(self):
+        self.data_dir = files("PureEpsilon.Necessary_files.Surface_energy_predicted_all_surfaces")
+
+    def load(self, metal):
+        file_path = self.data_dir / f"{metal}_predicted_SE_all.dat"
+
+        if not file_path.is_file():
+            raise FileNotFoundError(
+                f"Predicted surface energy (all surfaces) file not found for {metal}"
+            )
+
+        hkl, energy = [], []
+
+        with open(file_path, "r") as f:
+            for line in f:
+                line = line.strip()
+
+                if not line or line.startswith("#"):
+                    continue
+
+                parts = line.split()
+
+                hkl.append(parts[0])
+                energy.append(float(parts[1]))
+
+        return {
+            "metal": metal,
+            "hkl": hkl,
+            "surface_energy_predicted_all_surfaces": np.array(energy)
+        }
+
+    def list_metals(self):
+        metals = [
+            f.name.replace("_predicted_SE_all.dat", "")
+            for f in self.data_dir.iterdir()
+            if f.name.endswith("_predicted_SE_all.dat.dat")
+        ]
+
+        return sorted(metals)
