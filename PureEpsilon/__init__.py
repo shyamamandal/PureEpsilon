@@ -1,10 +1,11 @@
-from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader, AbsoluteSENormalizedErrorLoader, EpsilonDataLoader
+from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader, AbsoluteSENormalizedErrorLoader, EpsilonDataLoader, PredictedSurfaceEnergyLoader
 
 # Initialize loaders
 _surface_loader = SurfaceEnergyLoader()
 _abs_error_loader = AbsoluteSEErrorLoader()
 _norm_abs_error_loader = AbsoluteSENormalizedErrorLoader()
 _epsilon_loader = EpsilonDataLoader()
+_predicted_surface_loader = PredictedSurfaceEnergyLoader()
 
 
 # -------- Surface energy functions --------
@@ -85,3 +86,24 @@ def show_epsilon(metal):
     print("-" * 32)
     for s, e in zip(hkl, epsilon):
         print(f"{s:<10} {e:>20.6f}")
+
+
+# -------- Predicted Surface energy functions --------
+
+def load_predicted_surface_energy(metal):
+    return _predicted_surface_loader.load(metal)
+
+
+def available_metals_predicted_surface_energy():
+    return _predicted_surface_loader.list_metals()
+
+
+def show_predicted_surface_energy(metal):
+    data = _predicted_surface_loader.load(metal)
+    hkl = data["hkl"]
+    energy = data["predicted_surface_energy"]
+
+    print(f"{'Surface':<10} {'Predicted Surface Energy (meV/Å²)':>30}")
+    print("-" * 42)
+    for s, e in zip(hkl, energy):
+        print(f"{s:<10} {e:>30.6f}")
