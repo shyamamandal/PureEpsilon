@@ -203,7 +203,7 @@ class SurfaceEnergyPredictedAllSurfacesLoader:
         metals = [
             f.name.replace("_predicted_SE_all.dat", "")
             for f in self.data_dir.iterdir()
-            if f.name.endswith("_predicted_SE_all.dat.dat")
+            if f.name.endswith("_predicted_SE_all.dat")
         ]
 
         return sorted(metals)
