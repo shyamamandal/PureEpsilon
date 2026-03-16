@@ -61,7 +61,7 @@ def show_normalized_absolute_SE_error(metal):
     hkl = data["hkl"]
     error = data["normalized_absolute_SE_error"]
 
-    print(f"{'Surface':<10} {'|Normalized SE Error| (meV/Å²)':>35}")
+    print(f"{'Surface':<10} {'|Normalized total energy Error| (per atom meV/Å²)':>35}")
     print("-" * 47)
     for s, e in zip(hkl, error):
         print(f"{s:<10} {e:>35.6f}")
