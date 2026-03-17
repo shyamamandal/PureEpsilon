@@ -6,6 +6,6 @@ setup(
     packages=find_packages(),
     include_package_data=True,
     package_data={
-        "PureEpsilon": ["Necessary_files/**/*.dat"],
+        "PureEpsilon": ["Necessary_files/**/*"],
     },
 )
