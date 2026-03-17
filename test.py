@@ -1,75 +1,37 @@
-# sample_test_absolute_se_error.py
-from PureEpsilon import AbsoluteSEError
+import PureEpsilon
 
-metal = "Ti"  # choose any metal
+print("\n--- Surface Energy ---")
+print(PureEpsilon.available_metals_surface_energy())
+PureEpsilon.show_surface_energy("Pt")  # replace "Pt" with any metal you have
 
-loader = AbsoluteSEError()
-loader.print_table(metal)  # prints full table neatly
+print("\n--- Absolute SE Error ---")
+print(PureEpsilon.available_metals_absolute_SE_error())
+PureEpsilon.show_absolute_SE_error("Au")  # replace "Au" with any metal
 
-# sample_test_absolute_error_normalized.py
-from PureEpsilon import AbsoluteErrorNormalized
+print("\n--- Normalized Absolute Total Energy Error ---")
+print(PureEpsilon.available_metals_normalized_absolute_SE_error())
+PureEpsilon.show_normalized_absolute_SE_error("Ag")  # replace "Ag" with any metal
 
-metal = "Cr"  # Choose any metal
+print("\n--- Epsilon Data ---")
+print(PureEpsilon.available_metals_epsilon())
+PureEpsilon.show_epsilon("Cu")  # replace "Cu" with any metal
 
-loader = AbsoluteErrorNormalized()
-loader.print_table(metal)  # prints all surfaces nicely
+print("\n--- Predicted Surface Energy ---")
+print(PureEpsilon.available_metals_predicted_surface_energy())
+PureEpsilon.show_predicted_surface_energy("Pt")  # replace "Pt" with any metal
 
-# sample_test_bounds.py
-from PureEpsilon import Bounds
+print("\n--- Predicted Surface Energy (All Surfaces) ---")
+print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces())
+PureEpsilon.show_surface_energy_predicted_all_surfaces("Pt")  # replace "Pt" with any metal
 
-metal = "Fe"  # choose any metal
+print("\n--- Total Energy (eV) ---")
+print(PureEpsilon.available_metals_total_energy())
+PureEpsilon.show_total_energy("Pt")  # replace "Pt" with any metal
 
-loader = Bounds()
-loader.print_table(metal, num_rows=20)  # prints first 20 rows
+print("\n--- Predicted Total Energy (eV) ---")
+print(PureEpsilon.available_metals_predicted_total_energy())
+PureEpsilon.show_predicted_total_energy("Pt")  # replace "Pt" with any metal
 
-# sample_test_epsilon_dat.py
-from PureEpsilon import EpsilonDat
-
-metal = "Ni"
-
-loader = EpsilonDat()
-loader.print_table(metal)
-
-# sample_test_surface_energy.py
-from PureEpsilon import SurfaceEnergy
-
-metal = "Nb"
-
-loader = SurfaceEnergy()
-loader.print_table(metal)
-
-# sample_test_surface_energy_predicted.py
-from PureEpsilon import SurfaceEnergyPredicted
-
-metal = "Tc"
-
-loader = SurfaceEnergyPredicted()
-loader.print_table(metal)
-
-from PureEpsilon import SurfaceEnergyPredictedAll
-
-metal = "Rh"
-
-loader = SurfaceEnergyPredictedAll()
-loader.print_table(metal)
-
-from PureEpsilon import TotalEnergy
-
-metal = "Ag"
-
-loader = TotalEnergy()
-loader.print_table(metal)
-
-from PureEpsilon import TotalEnergyPredicted
-
-metal = "Ta"
-
-loader = TotalEnergyPredicted()
-loader.print_table(metal)
-
-from PureEpsilon import TotalEnergyPredictedAll
-
-metal = "Re"
-
-loader = TotalEnergyPredictedAll()
-loader.print_table(metal)
+print("\n--- Predicted Total Energy (All Surfaces) (eV) ---")
+print(PureEpsilon.available_metals_total_energy_predicted_all_surfaces())
+PureEpsilon.show_total_energy_predicted_all_surfaces("Pt")  # replace "Pt" with any metal
