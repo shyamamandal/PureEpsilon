@@ -301,3 +301,43 @@ class TotalEnergyPredictedAllSurfacesLoader:
             if f.name.endswith("_predicted_E_all.dat")
         ]
         return sorted(metals)
+
+
+class BoundMAELoader:
+    def __init__(self):
+        self.data_dir = files("PureEpsilon.Necessary_files.Bounds")
+
+    def load(self, metal):
+        file_path = self.data_dir / f"MAE_{metal}.dat"
+        if not file_path.is_file():
+            raise FileNotFoundError(f"Bound MAE file not found for {metal}")
+
+        lower_bound, upper_bound, mae = [], [], []
+
+        with open(file_path, "r") as f:
+            for line in f:
+                line = line.strip()
+
+                if not line or line.startswith("#"):
+                    continue
+
+                parts = line.split()
+
+                lower_bound.append(int(parts[0]))
+                upper_bound.append(int(parts[1]))
+                mae.append(float(parts[2]))
+
+        return {
+            "metal": metal,
+            "lower_bound": lower_bound,
+            "upper_bound": upper_bound,
+            "mae": np.array(mae)
+        }
+
+    def list_metals(self):
+        metals = [
+            f.name.replace("MAE_", "").replace(".dat", "")
+            for f in self.data_dir.iterdir()
+            if f.name.startswith("MAE_") and f.name.endswith(".dat")
+        ]
+        return sorted(metals)
