@@ -341,3 +341,22 @@ class BoundMAELoader:
             if f.name.startswith("MAE_") and f.name.endswith(".dat")
         ]
         return sorted(metals)
+
+    # ---------------- NEW METHOD ----------------
+    def get_min_mae(self, metal):
+        """
+        Returns the (lower_bound, upper_bound) pair with the minimum MAE
+        """
+        data = self.load(metal)
+        mae = data["mae"]
+        lower = data["lower_bound"]
+        upper = data["upper_bound"]
+
+        idx = mae.argmin()  # index of minimum MAE
+
+        return {
+            "metal": metal,
+            "lower_bound": lower[idx],
+            "upper_bound": upper[idx],
+            "mae": mae[idx]
+        }
