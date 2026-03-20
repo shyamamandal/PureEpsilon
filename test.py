@@ -40,4 +40,3 @@ print("\n--- Bounds / MAE ---")
 print(PureEpsilon.available_metals_bounds())  # list all metals with bound MAE data
 PureEpsilon.show_bounds("Pt")                # show all bounds and MAE for Pt (replace as needed)
 PureEpsilon.show_min_mae("Pt")              # show the minimum MAE and corresponding bounds
-
