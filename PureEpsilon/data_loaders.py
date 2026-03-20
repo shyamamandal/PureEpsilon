@@ -303,6 +303,9 @@ class TotalEnergyPredictedAllSurfacesLoader:
         return sorted(metals)
 
 
+import numpy as np
+from importlib.resources import files
+
 class BoundMAELoader:
     def __init__(self):
         self.data_dir = files("PureEpsilon.Necessary_files.Bounds")
@@ -318,14 +321,24 @@ class BoundMAELoader:
             for line in f:
                 line = line.strip()
 
-                if not line or line.startswith("#"):
+                # Skip empty lines, comment lines, and header row
+                if not line or line.startswith("#") or line.startswith("lower_bound"):
                     continue
 
                 parts = line.split()
 
-                lower_bound.append(int(parts[0]))
-                upper_bound.append(int(parts[1]))
-                mae.append(float(parts[2]))
+                # Convert values, safely handle nan
+                try:
+                    lb = int(parts[0])
+                    ub = int(parts[1])
+                    m = float(parts[2])
+                except ValueError:
+                    # Skip invalid rows
+                    continue
+
+                lower_bound.append(lb)
+                upper_bound.append(ub)
+                mae.append(m)
 
         return {
             "metal": metal,
@@ -345,14 +358,16 @@ class BoundMAELoader:
     # ---------------- NEW METHOD ----------------
     def get_min_mae(self, metal):
         """
-        Returns the (lower_bound, upper_bound) pair with the minimum MAE
+        Returns the (lower_bound, upper_bound) pair with the minimum MAE,
+        ignoring NaN values.
         """
         data = self.load(metal)
         mae = data["mae"]
         lower = data["lower_bound"]
         upper = data["upper_bound"]
 
-        idx = mae.argmin()  # index of minimum MAE
+        # Ignore NaN values when finding minimum
+        idx = np.nanargmin(mae)  # returns the index of minimum ignoring nan
 
         return {
             "metal": metal,
