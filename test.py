@@ -35,3 +35,9 @@ PureEpsilon.show_predicted_total_energy("Pt")  # replace "Pt" with any metal
 print("\n--- Predicted Total Energy (All Surfaces) (eV) ---")
 print(PureEpsilon.available_metals_total_energy_predicted_all_surfaces())
 PureEpsilon.show_total_energy_predicted_all_surfaces("Pt")  # replace "Pt" with any metal
+
+print("\n--- Bounds / MAE ---")
+print(PureEpsilon.available_metals_bounds())  # list all metals with bound MAE data
+PureEpsilon.show_bounds("Pt")                # show all bounds and MAE for Pt (replace as needed)
+PureEpsilon.show_min_mae("Pt")              # show the minimum MAE and corresponding bounds
+
