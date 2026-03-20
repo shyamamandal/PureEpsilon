@@ -1,4 +1,5 @@
-from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader, AbsoluteSENormalizedErrorLoader, EpsilonDataLoader, PredictedSurfaceEnergyLoader, SurfaceEnergyPredictedAllSurfacesLoader, TotalEnergyLoader, PredictedTotalEnergyLoader, TotalEnergyPredictedAllSurfacesLoader
+import numpy as np
+from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader, AbsoluteSENormalizedErrorLoader, EpsilonDataLoader, PredictedSurfaceEnergyLoader, SurfaceEnergyPredictedAllSurfacesLoader, TotalEnergyLoader, PredictedTotalEnergyLoader, TotalEnergyPredictedAllSurfacesLoader, BoundMAELoader
 
 # Initialize loaders
 _surface_loader = SurfaceEnergyLoader()
@@ -10,6 +11,7 @@ _surface_predicted_all_loader = SurfaceEnergyPredictedAllSurfacesLoader()
 _total_energy_loader = TotalEnergyLoader()
 _predicted_total_energy_loader = PredictedTotalEnergyLoader()
 _total_energy_predicted_all_loader = TotalEnergyPredictedAllSurfacesLoader()
+_bounds_loader = BoundMAELoader()
 
 # -------- Surface energy functions --------
 def load_surface_energy(metal):
@@ -194,3 +196,42 @@ def show_total_energy_predicted_all_surfaces(metal):
     print("-" * 47)
     for s, e in zip(hkl, energy):
         print(f"{s:<10} {e:>35.6f}")
+
+
+
+# -------- Bounds / MAE functions --------
+def load_bounds(metal):
+    """Load all lower_bound, upper_bound, and MAE for a given metal."""
+    return _bounds_loader.load(metal)
+
+
+def available_metals_bounds():
+    """List metals that have bound MAE data."""
+    return _bounds_loader.list_metals()
+
+
+def show_bounds(metal):
+    """Display the bound MAE data in a table format."""
+    data = _bounds_loader.load(metal)
+    lower = data["lower_bound"]
+    upper = data["upper_bound"]
+    mae = data["mae"]
+
+    print(f"{'Lower Bound':<15} {'Upper Bound':<15} {'MAE':>10}")
+    print("-" * 42)
+    for l, u, m in zip(lower, upper, mae):
+        print(f"{l:<15} {u:<15} {m:>10.6f}")
+
+
+def load_min_mae(metal):
+    """Return the (lower_bound, upper_bound) pair with minimum MAE."""
+    return _bounds_loader.get_min_mae(metal)
+
+
+def show_min_mae(metal):
+    """Display the minimum MAE and corresponding bounds."""
+    best = _bounds_loader.get_min_mae(metal)
+    print(f"Metal: {best['metal']}")
+    print(f"Lower Bound: {best['lower_bound']}")
+    print(f"Upper Bound: {best['upper_bound']}")
+    print(f"Minimum MAE: {best['mae']:.6f}")
