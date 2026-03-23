@@ -124,3 +124,46 @@ class POSCARManager:
 
             shutil.copy(file, hkl_dir / "POSCAR")
             print(f"Created {hkl_dir}/POSCAR")
+
+    def create_job_structure_epsilon(self, metal):
+        """
+        Automatically create job folders for ALL POSCAR files:
+    
+        Example:
+        ./Cu/
+            100/POSCAR
+            110/POSCAR
+            111/POSCAR
+            111_5/POSCAR
+            ...
+            bulk/POSCAR
+        """
+        import shutil
+        from pathlib import Path
+
+        metal_path = self._metal_path(metal)
+
+        # Create main metal directory
+        base_dir = Path(metal)
+        base_dir.mkdir(exist_ok=True)
+    
+        poscar_files = sorted(metal_path.glob("POSCAR*"))
+
+        if not poscar_files:
+            raise FileNotFoundError(f"No POSCAR files found for {metal}")
+
+        for file in poscar_files:
+            name = file.name.replace("POSCAR_", "")
+
+            # Handle bulk
+            if file.name == "POSCAR_bulk":
+                folder_name = "bulk"
+            else:
+                folder_name = name  # keeps 111, 111_5, etc.
+
+            target_dir = base_dir / folder_name
+            target_dir.mkdir(exist_ok=True)
+
+            shutil.copy(file, target_dir / "POSCAR")
+
+            print(f"Created {target_dir}/POSCAR")
