@@ -235,3 +235,36 @@ def show_min_mae(metal):
     print(f"Lower Bound: {best['lower_bound']}")
     print(f"Upper Bound: {best['upper_bound']}")
     print(f"Minimum MAE: {best['mae']:.6f}")
+
+from PureEpsilon.poscar_visualizer import POSCARManager
+
+_poscar_mgr = POSCARManager()
+
+
+def available_metals_poscar(subfolder="POSCAR_files"):
+    mgr = POSCARManager(subfolder=subfolder)
+    return sorted([p.name for p in mgr.base_path.iterdir() if p.is_dir()])
+
+
+def visualize_poscar(metal, hkl=None, subfolder="POSCAR_files"):
+    mgr = POSCARManager(subfolder=subfolder)
+
+    if hkl is None:
+        mgr.visualize_bulk(metal)
+    else:
+        mgr.visualize_facet(metal, hkl)
+
+
+def visualize_all_poscars(metal, subfolder="POSCAR_files"):
+    mgr = POSCARManager(subfolder=subfolder)
+    mgr.visualize_all(metal)
+
+
+def copy_poscar(metal, hkl=None, destination=".", subfolder="POSCAR_files"):
+    mgr = POSCARManager(subfolder=subfolder)
+    mgr.copy_poscar(metal, hkl, destination)
+
+
+def create_job_structure(metal, hkls=None, include_bulk=True, subfolder="POSCAR_files"):
+    mgr = POSCARManager(subfolder=subfolder)
+    mgr.create_job_structure(metal, hkls, include_bulk)
