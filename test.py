@@ -40,3 +40,22 @@ print("\n--- Bounds / MAE ---")
 print(PureEpsilon.available_metals_bounds())  # list all metals with bound MAE data
 PureEpsilon.show_bounds("Pt")                # show all bounds and MAE for Pt (replace as needed)
 PureEpsilon.show_min_mae("Pt")              # show the minimum MAE and corresponding bounds
+
+print("\n--- Prints all the available metals within POSCAR file ---")
+print(PureEpsilon.available_metals_poscar())
+
+print("\n--- Visualize a specific surface facet or bulk ---")
+PureEpsilon.visualize_poscar("Cu", hkl="111")
+PureEpsilon.visualize_poscar("Cu")  # bulk
+
+print("\n--- Copy a specific POSCAR to current folder ---")
+PureEpsilon.copy_poscar("Pt", hkl="100")
+
+print("\n--- Visualize all POSCARs of a metal ---")
+PureEpsilon.visualize_all_poscars("Ni")
+
+print("\n--- Create organized directory for job submission (selected facets + bulk) ---")
+PureEpsilon.create_job_structure("Cu")
+
+print("\n--- Create organized directory for epsilon POSCARs (whitelist only) ---")
+PureEpsilon.create_job_structure_epsilon("Cu")
