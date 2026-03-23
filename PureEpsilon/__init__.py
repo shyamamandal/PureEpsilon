@@ -236,19 +236,32 @@ def show_min_mae(metal):
     print(f"Upper Bound: {best['upper_bound']}")
     print(f"Minimum MAE: {best['mae']:.6f}")
 
+# --- Import the POSCARManager class ---
 from PureEpsilon.poscar_visualizer import POSCARManager
 
-_poscar_mgr = POSCARManager()
+# Create internal instance (like you do for loaders)
+_poscar_mgr = POSCARManager(subfolder="POSCAR_files")
 
+
+# -------------------------------
+# 📦 POSCAR API
+# -------------------------------
 
 def available_metals_poscar(subfolder="POSCAR_files"):
+    """
+    List all metals available in the POSCAR folder.
+    """
     mgr = POSCARManager(subfolder=subfolder)
     return sorted([p.name for p in mgr.base_path.iterdir() if p.is_dir()])
 
 
 def visualize_poscar(metal, hkl=None, subfolder="POSCAR_files"):
+    """
+    Visualize POSCAR files.
+    - hkl=None → visualize bulk
+    - hkl="111" → visualize POSCAR_111
+    """
     mgr = POSCARManager(subfolder=subfolder)
-
     if hkl is None:
         mgr.visualize_bulk(metal)
     else:
@@ -256,15 +269,35 @@ def visualize_poscar(metal, hkl=None, subfolder="POSCAR_files"):
 
 
 def visualize_all_poscars(metal, subfolder="POSCAR_files"):
+    """
+    Visualize all POSCARs of the metal (bulk + all facets)
+    """
     mgr = POSCARManager(subfolder=subfolder)
     mgr.visualize_all(metal)
 
 
 def copy_poscar(metal, hkl=None, destination=".", subfolder="POSCAR_files"):
+    """
+    Copy POSCAR to a specific directory.
+    - hkl=None → bulk
+    - hkl="111" → POSCAR_111
+    """
     mgr = POSCARManager(subfolder=subfolder)
     mgr.copy_poscar(metal, hkl, destination)
 
 
 def create_job_structure(metal, hkls=None, include_bulk=True, subfolder="POSCAR_files"):
+    """
+    Create organized directory structure for submitting jobs (bulk + selected facets)
+    """
     mgr = POSCARManager(subfolder=subfolder)
     mgr.create_job_structure(metal, hkls, include_bulk)
+
+
+def create_job_structure_epsilon(metal, subfolder="POSCAR_files"):
+    """
+    Create organized directory structure for submitting jobs (only whitelisted POSCARs for epsilon)
+    """
+    mgr = POSCARManager(subfolder=subfolder)
+    mgr.create_job_structure_epsilon(metal)
+
