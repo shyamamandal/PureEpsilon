@@ -64,7 +64,7 @@ def predict_structure_energy(struct_file):
         E_cons = M @ epsilon_constrained
         energy = float(E_cons[0])
         # Save to file
-        np.savetxt("E_cons.dat", E_cons, fmt="%.4f")
+        np.savetxt("E_cons.dat", E_cons, fmt="%.6f")
         print(f"\nTotal energy predicted successfully in eV for {struct_file}: {energy:.4f} eV")
         print("E_cons.dat written to the current directory.")
         return energy
