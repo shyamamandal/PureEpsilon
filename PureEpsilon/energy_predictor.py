@@ -1,8 +1,8 @@
 # PureEpsilon/energy_predictor.py
 import os
 import numpy as np
-from .coordination import compute_cn_matrix
-
+from .coordination import compute_cn_matrix, cn_matrix_as_array
+from ase.io import read
 
 def predict_structure_energy(struct_file):
     """
@@ -24,7 +24,6 @@ def predict_structure_energy(struct_file):
 
     # --- Identify metal from structure ---
     try:
-        from ase.io import read
         atoms = read(struct_file)
         metal = atoms[0].symbol
     except Exception as e:
@@ -50,11 +49,9 @@ def predict_structure_energy(struct_file):
         print(f"Could not load {epsilon_file}: {e}")
         return None
 
-    # --- Build coordination matrix for this structure ---
+    # --- Build coordination matrix in the same order as cn_matrix_as_array ---
     try:
-        result = compute_cn_matrix(struct_file)
-        CN_keys = list(range(5, 14))  # CN 5..13
-        M = np.array([result[k] for k in CN_keys], dtype=float).reshape(1, -1)
+        M = cn_matrix_as_array(struct_file)  # shape (1,9)
     except Exception as e:
         print(f"Failed to build coordination matrix: {e}")
         return None
@@ -63,8 +60,7 @@ def predict_structure_energy(struct_file):
     try:
         E_cons = M @ epsilon_constrained
         energy = float(E_cons[0])
-        # Save to file
-        np.savetxt("E_cons.dat", E_cons, fmt="%.6f")
+        np.savetxt("E_cons.dat", E_cons, fmt="%.4f")
         print(f"\nTotal energy predicted successfully in eV for {struct_file}: {energy:.4f} eV")
         print("E_cons.dat written to the current directory.")
         return energy
