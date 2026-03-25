@@ -1,4 +1,7 @@
+import os
 import PureEpsilon
+from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
+from PureEpsilon.energy_predictor import predict_structure_energy, predict_multiple_structures
 
 print("\n--- Surface Energy ---")
 print(PureEpsilon.available_metals_surface_energy())
@@ -45,17 +48,38 @@ print("\n--- Prints all the available metals within POSCAR file ---")
 print(PureEpsilon.available_metals_poscar())
 
 print("\n--- Visualize a specific surface facet or bulk ---")
-PureEpsilon.visualize_poscar("Cu", hkl="111")
-PureEpsilon.visualize_poscar("Cu")  # bulk
+#PureEpsilon.visualize_poscar("Cu", hkl="111")
+#PureEpsilon.visualize_poscar("Cu")  # bulk
 
 print("\n--- Copy a specific POSCAR to current folder ---")
 PureEpsilon.copy_poscar("Pt", hkl="100")
 
 print("\n--- Visualize all POSCARs of a metal ---")
-PureEpsilon.visualize_all_poscars("Ni")
+#PureEpsilon.visualize_all_poscars("Ni")
 
 print("\n--- Create organized directory for job submission (selected facets + bulk) ---")
-PureEpsilon.create_job_structure("Cu")
+#PureEpsilon.create_job_structure("Cu")
 
 print("\n--- Create organized directory for epsilon POSCARs (whitelist only) ---")
-PureEpsilon.create_job_structure_epsilon("Cu")
+#PureEpsilon.create_job_structure_epsilon("Cu")
+
+# Compute CN matrix
+cn_counts = compute_cn_matrix("POSCAR")
+cn_array = cn_matrix_as_array("POSCAR")
+
+print(cn_counts)
+print(cn_array)
+
+energy = predict_structure_energy("POSCAR")
+print(f"Predicted energy: {energy:.4f} eV")
+
+folder = "."
+file_list = [os.path.join(folder, f) for f in os.listdir(folder)
+             if f.lower() in ["poscar","contcar"] or f.endswith(".xyz")]
+
+results = predict_multiple_structures(file_list)
+
+from PureEpsilon.surface_energy_predictor import predict_surface_energy
+
+gamma = predict_surface_energy("POSCAR")
+print("Surface Energy:", gamma, "eV/Å²")
