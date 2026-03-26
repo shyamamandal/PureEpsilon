@@ -7,8 +7,8 @@ import importlib.resources as pkg_resources
 
 # You can keep or import this from utils.py if you have one
 metal_list = [
-    "Cu", "Ag", "Au", "Pt", "Pd", "Ni", "Co", "Fe", "Rh", "Ir",
-    "Ru", "Os", "Al", "Ti", "Mo", "W"  # add all metals you support
+    "Ti", "V", "Cr", "Mn", "Cu", "Ag", "Au", "Pt", "Pd", "Ni", "Co", "Fe", "Rh", "Ir",
+    "Ru", "Os", "Nb", "Mo", "Tc", "Hf", "Ta", "Re", "Zr", "Mo", "W"  # add all metals you support
 ]
 
 
