@@ -65,10 +65,11 @@ print("\n--- Create organized directory for epsilon POSCARs (whitelist only) ---
 
 # Compute CN matrix
 cn_counts = compute_cn_matrix("POSCAR")
-cn_array = cn_matrix_as_array("POSCAR")
+cn_array = cn_matrix_as_array("Pt_wulff_dft.xyz")
 
 print(cn_counts)
 print(cn_array)
+
 
 energy = predict_structure_energy("POSCAR")
 print(f"Predicted energy: {energy:.4f} eV")
@@ -83,3 +84,14 @@ from PureEpsilon.surface_energy_predictor import predict_surface_energy
 
 gamma = predict_surface_energy("POSCAR")
 print("Surface Energy:", gamma, "eV/Å²")
+
+import PureEpsilon
+
+# DFT (default)
+PureEpsilon.generate_wulff_shape("Pt")
+
+# Predicted
+PureEpsilon.generate_wulff_shape("Pt", source="predicted")
+
+# Custom SE file anywhere
+#PureEpsilon.generate_wulff_shape("Pt", se_file="/home/user/Pt_custom_SE.dat")
