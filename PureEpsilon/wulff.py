@@ -53,6 +53,24 @@ def parse_se_file(input_file):
     return surface_energies
 
 
+def fix_xyz_metal_symbol(xyz_file, metal):
+    """
+    Replace all Au atoms in an XYZ file with the correct metal symbol.
+    """
+    with open(xyz_file, "r") as f:
+        lines = f.readlines()
+
+    # First line is number of atoms, second line is comment → skip
+    for i in range(2, len(lines)):
+        parts = lines[i].split()
+        if parts[0] == "Au":
+            parts[0] = metal
+        lines[i] = " ".join(parts) + "\n"
+
+    with open(xyz_file, "w") as f:
+        f.writelines(lines)
+
+
 def generate_wulff_shape(metal, source="calculated", se_file=None, normalize=True):
     """
     Build and save Wulff shape for a given metal.
@@ -107,17 +125,18 @@ def generate_wulff_shape(metal, source="calculated", se_file=None, normalize=Tru
     # ---------------------------
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", category=DeprecationWarning)
-        particle = SingleCrystal(
-            surface_energies=surface_energies,
-            chemical_symbols=[metal]  # Correct metal in XYZ
-        )
+        particle = SingleCrystal(surface_energies=surface_energies)  # Always Au by default
 
     tag = "dft" if source == "calculated" else "pred" if source == "predicted" else "custom"
     output_png = f"{metal}_wulff_{tag}.png"
     output_xyz = f"{metal}_wulff_{tag}.xyz"
 
+    # Save outputs
     particle.view(save_as=output_png)
     write(output_xyz, particle.atoms)
+
+    # Fix Au → correct metal
+    fix_xyz_metal_symbol(output_xyz, metal)
 
     # Only print saved files
     print(f"Saved: {output_png}")
