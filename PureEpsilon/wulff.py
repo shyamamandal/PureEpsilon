@@ -4,13 +4,13 @@ import os
 from wulffpack import SingleCrystal
 from ase.io import write
 import importlib.resources as pkg_resources
+import warnings
 
-# You can keep or import this from utils.py if you have one
+# Full metal list: d² to d⁹
 metal_list = [
-    "Ti", "V", "Cr", "Mn", "Cu", "Ag", "Au", "Pt", "Pd", "Ni", "Co", "Fe", "Rh", "Ir",
-    "Ru", "Os", "Nb", "Mo", "Tc", "Hf", "Ta", "Re", "Zr", "Mo", "W"  # add all metals you support
+    "Ti", "V", "Cr", "Mn", "Cu", "Ag", "Au", "Pt", "Pd", "Ni", "Co", "Fe",
+    "Rh", "Ir", "Ru", "Os", "Nb", "Mo", "Tc", "Hf", "Ta", "Re", "Zr", "W"
 ]
-
 
 def parse_se_file(input_file):
     """
@@ -43,7 +43,7 @@ def parse_se_file(input_file):
             if hkl_str.isdigit() and len(hkl_str) == 3:
                 indices = tuple(int(x) for x in hkl_str)
             else:
-                # fallback for any comma/space separated
+                # fallback for comma/space separated
                 hkl_str = hkl_str.replace(",", " ")
                 indices = tuple(int(x) for x in hkl_str.split())
 
@@ -91,8 +91,6 @@ def generate_wulff_shape(metal, source="calculated", se_file=None, normalize=Tru
     else:
         raise ValueError("source must be 'calculated' or 'predicted'")
 
-    print(f"Using surface energy file: {input_file}")
-
     # ---------------------------
     # Parse SE
     # ---------------------------
@@ -105,9 +103,14 @@ def generate_wulff_shape(metal, source="calculated", se_file=None, normalize=Tru
         surface_energies = {k: v / min_energy for k, v in surface_energies.items()}
 
     # ---------------------------
-    # Build Wulff
+    # Build Wulff shape quietly
     # ---------------------------
-    particle = SingleCrystal(surface_energies=surface_energies)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", category=DeprecationWarning)
+        particle = SingleCrystal(
+            surface_energies=surface_energies,
+            chemical_symbols=[metal]  # Correct metal in XYZ
+        )
 
     tag = "dft" if source == "calculated" else "pred" if source == "predicted" else "custom"
     output_png = f"{metal}_wulff_{tag}.png"
@@ -116,6 +119,7 @@ def generate_wulff_shape(metal, source="calculated", se_file=None, normalize=Tru
     particle.view(save_as=output_png)
     write(output_xyz, particle.atoms)
 
+    # Only print saved files
     print(f"Saved: {output_png}")
     print(f"Saved: {output_xyz}")
 
