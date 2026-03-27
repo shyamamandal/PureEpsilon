@@ -9,7 +9,6 @@ metal_list = [
     "Ti", "V", "Cr", "Mn", "Cu", "Ag", "Au", "Pt", "Pd", "Ni", "Co", "Fe",
     "Rh", "Ir", "Ru", "Os", "Nb", "Mo", "Tc", "Hf", "Ta", "Re", "Zr", "W"
 ]
-
 fcc_lattice_constants = {
     'Ti': 4.08,
     'V': 3.80,
@@ -99,7 +98,6 @@ def generate_wulff_shape(metal, source="calculated", se_file=None, normalize=Tru
         primitive = bulk(metal, "fcc", a=a)
     else:
         primitive = None  # fallback to default Au lattice in SingleCrystal
-
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", category=DeprecationWarning)
         if primitive is not None:
