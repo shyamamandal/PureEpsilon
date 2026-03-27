@@ -188,23 +188,18 @@ def visualize_poscar(metal, hkl=None, subfolder="POSCAR_files"):
     else:
         mgr.visualize_facet(metal, hkl)
 
-
 def visualize_all_poscars(metal, subfolder="POSCAR_files"):
     mgr = POSCARManager(subfolder=subfolder)
     mgr.visualize_all(metal)
-
 
 def copy_poscar(metal, hkl=None, destination=".", subfolder="POSCAR_files"):
     mgr = POSCARManager(subfolder=subfolder)
     mgr.copy_poscar(metal, hkl, destination)
 
-
 def create_job_structure(metal, hkls=None, include_bulk=True, subfolder="POSCAR_files"):
     mgr = POSCARManager(subfolder=subfolder)
     mgr.create_job_structure(metal, hkls, include_bulk)
 
-
 def create_job_structure_epsilon(metal, subfolder="POSCAR_files"):
     mgr = POSCARManager(subfolder=subfolder)
     mgr.create_job_structure_epsilon(metal)
-
