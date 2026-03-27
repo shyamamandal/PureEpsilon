@@ -1,6 +1,7 @@
 import os
 from wulffpack import SingleCrystal
 from ase.io import write
+from ase.build import bulk
 import importlib.resources as pkg_resources
 import warnings
 
@@ -8,6 +9,33 @@ metal_list = [
     "Ti", "V", "Cr", "Mn", "Cu", "Ag", "Au", "Pt", "Pd", "Ni", "Co", "Fe",
     "Rh", "Ir", "Ru", "Os", "Nb", "Mo", "Tc", "Hf", "Ta", "Re", "Zr", "W"
 ]
+
+fcc_lattice_constants = {
+    'Ti': 4.08,
+    'V': 3.80,
+    'Cr': 3.61,
+    'Mn': 3.50,
+    'Fe': 3.46,
+    'Co': 3.46,
+    'Ni': 3.53,
+    'Cu': 3.67,
+    'Zr': 4.54,
+    'Nb': 4.24,
+    'Mo': 4.00,
+    'Tc': 3.87,
+    'Ru': 3.81,
+    'Rh': 3.85,
+    'Pd': 3.98,
+    'Ag': 4.20,
+    'Hf': 4.46,
+    'Ta': 4.21,
+    'W': 4.02,
+    'Re': 3.91,
+    'Os': 3.86,
+    'Ir': 3.88,
+    'Pt': 3.99,
+    'Au': 4.21
+}
 
 def parse_se_file(input_file):
     surface_energies = {}
@@ -65,9 +93,19 @@ def generate_wulff_shape(metal, source="calculated", se_file=None, normalize=Tru
     if normalize:
         min_energy = min(surface_energies.values())
         surface_energies = {k: v / min_energy for k, v in surface_energies.items()}
+
+    a = fcc_lattice_constants.get(metal)
+    if a is not None:
+        primitive = bulk(metal, "fcc", a=a)
+    else:
+        primitive = None  # fallback to default Au lattice in SingleCrystal
+
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", category=DeprecationWarning)
-        particle = SingleCrystal(surface_energies=surface_energies)  # Always Au by default
+        if primitive is not None:
+            particle = SingleCrystal(surface_energies=surface_energies, primitive_structure=primitive)
+        else:
+            particle = SingleCrystal(surface_energies=surface_energies)
 
     tag = "dft" if source == "calculated" else "pred" if source == "predicted" else "custom"
     output_png = f"{metal}_wulff_{tag}.png"
