@@ -1,1 +1,1 @@
-recursive-include PureEpsilon/Necessary_files *.dat
+recursive-include PureEpsilon/Necessary_files *
