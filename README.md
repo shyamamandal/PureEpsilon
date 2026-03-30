@@ -9,3 +9,5 @@ Installation instruction
 git clone https://github.com/shyamamandal/PureEpsilon.git
 cd PureEpsilon
 pip install .
+
+In this package, we have some structures with various informations which can be extraced easily and visualize by the user.
