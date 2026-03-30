@@ -6,6 +6,4 @@ Various related parameters can be obtained using this pakcage such as total ener
 
 Installation instruction
 
-git clone https://github.com/shyamamandal/PureEpsilon.git
-cd PureEpsilon
-pip install .
+git clone https://github.com/shyamamandal/PureEpsilon.git  cd PureEpsilon  pip install .
