@@ -12,7 +12,7 @@ Currently supported metals are pure metals but we are in the process of extendin
 
 ## Installation
 
-Clone the repository and install the package:
+you can clone the repository and install the package:
 
 ```bash
 git clone https://github.com/shyamamandal/PureEpsilon.git
@@ -30,7 +30,7 @@ pip install -r requirements.txt
 
 ## Usage
 
-Here is a basic example of how to generate a Wulff shape:
+Here is a basic example one by one:
 
 ```python
 from PureEpsilon import PureEpsilon
