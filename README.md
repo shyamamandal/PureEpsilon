@@ -1,8 +1,8 @@
 # PureEpsilon
 
-PureEpsilon is a Python package for studying the **stability of pure metals** using atomistic and surface-energy-based approaches. It provides tools to compute and analyze key quantities such as **total energy**, **surface energies**, and **Wulff shapes**, which are essential for understanding material stability and its connection to catalytic activity.
+PureEpsilon is a Python package for investigating the **stability of pure metals** using physics-based approaches. It provides some useful tools which can compute and analyze quantities such as **total energy**, **surface energies**, **Wulff shapes**, and so on. These are essential for understanding material stability and its connection to catalytic activity.
 
-Currently supported metals include:
+Currently supported metals are pure metals but we are in the process of extending this to alloys also:
 
 * **3d series**: Ti → Cu
 * **4d series**: Zr → Ag
