@@ -33,13 +33,101 @@ pip install -r requirements.txt
 Here is a basic example one by one:
 
 ```python
-from PureEpsilon import PureEpsilon
+import os
+import PureEpsilon
+from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
+from PureEpsilon.energy_predictor import predict_structure_energy, predict_multiple_structures
 
-# Generate Wulff shape using default (DFT) data
+print("\n--- Surface Energy ---")
+print(PureEpsilon.available_metals_surface_energy())
+PureEpsilon.show_surface_energy("Pt")  # replace "Pt" with any metal you have
+
+print("\n--- Absolute SE Error ---")
+print(PureEpsilon.available_metals_absolute_SE_error())
+PureEpsilon.show_absolute_SE_error("Au")  # replace "Au" with any metal
+
+print("\n--- Normalized Absolute Total Energy Error ---")
+print(PureEpsilon.available_metals_normalized_absolute_SE_error())
+PureEpsilon.show_normalized_absolute_SE_error("Ag")  # replace "Ag" with any metal
+
+print("\n--- Epsilon Data ---")
+print(PureEpsilon.available_metals_epsilon())
+PureEpsilon.show_epsilon("Cu")  # replace "Cu" with any metal
+
+print("\n--- Predicted Surface Energy ---")
+print(PureEpsilon.available_metals_predicted_surface_energy())
+PureEpsilon.show_predicted_surface_energy("Pt")  # replace "Pt" with any metal
+
+print("\n--- Predicted Surface Energy (All Surfaces) ---")
+print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces())
+PureEpsilon.show_surface_energy_predicted_all_surfaces("Pt")  # replace "Pt" with any metal
+
+print("\n--- Total Energy (eV) ---")
+print(PureEpsilon.available_metals_total_energy())
+PureEpsilon.show_total_energy("Pt")  # replace "Pt" with any metal
+
+print("\n--- Predicted Total Energy (eV) ---")
+print(PureEpsilon.available_metals_predicted_total_energy())
+PureEpsilon.show_predicted_total_energy("Pt")  # replace "Pt" with any metal
+
+print("\n--- Predicted Total Energy (All Surfaces) (eV) ---")
+print(PureEpsilon.available_metals_total_energy_predicted_all_surfaces())
+PureEpsilon.show_total_energy_predicted_all_surfaces("Pt")  # replace "Pt" with any metal
+
+print("\n--- Bounds / MAE ---")
+print(PureEpsilon.available_metals_bounds())  # list all metals with bound MAE data
+PureEpsilon.show_bounds("Pt")                # show all bounds and MAE for Pt (replace as needed)
+PureEpsilon.show_min_mae("Pt")              # show the minimum MAE and corresponding bounds
+
+print("\n--- Prints all the available metals within POSCAR file ---")
+print(PureEpsilon.available_metals_poscar())
+
+print("\n--- Visualize a specific surface facet or bulk ---")
+#PureEpsilon.visualize_poscar("Cu", hkl="111")
+#PureEpsilon.visualize_poscar("Cu")  # bulk
+
+print("\n--- Copy a specific POSCAR to current folder ---")
+PureEpsilon.copy_poscar("Pt", hkl="100")
+
+print("\n--- Visualize all POSCARs of a metal ---")
+#PureEpsilon.visualize_all_poscars("Ni")
+
+print("\n--- Create organized directory for job submission (selected facets + bulk) ---")
+#PureEpsilon.create_job_structure("Cu")
+
+print("\n--- Create organized directory for epsilon POSCARs (whitelist only) ---")
+#PureEpsilon.create_job_structure_epsilon("Cu")
+
+# Compute CN matrix
+cn_counts = compute_cn_matrix("POSCAR")
+cn_array = cn_matrix_as_array("Pt_wulff_dft.xyz")
+
+print(cn_counts)
+print(cn_array)
+
+
+energy = predict_structure_energy("POSCAR")
+print(f"Predicted energy: {energy:.4f} eV")
+
+folder = "."
+file_list = [os.path.join(folder, f) for f in os.listdir(folder)
+             if f.lower() in ["poscar","contcar"] or f.endswith(".xyz")]
+
+results = predict_multiple_structures(file_list)
+
+from PureEpsilon.surface_energy_predictor import predict_surface_energy
+
+gamma = predict_surface_energy("POSCAR")
+print("Surface Energy:", gamma, "eV/Å²")
+
+# DFT (default)
 PureEpsilon.generate_wulff_shape("Pt")
 
-# Generate Wulff shape using predicted surface energies
+# Predicted
 PureEpsilon.generate_wulff_shape("Pt", source="predicted")
+
+# Custom SE file anywhere
+#PureEpsilon.generate_wulff_shape("Pt", se_file="/home/user/Pt_custom_SE.dat")
 ```
 
 ---
