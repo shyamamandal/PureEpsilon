@@ -94,18 +94,12 @@ Depending on the function used, the package can generate:
 
 ## Notes
 
-* Ensure all dependencies (ASE, NumPy, WulffPack, etc.) are installed
-* Supported metals are currently limited to 3d, 4d, and 5d transition series
-
----
-
-## License
-
-(Add your license here)
+* Ensure all dependencies (ASE, NumPy, WulffPack, etc.) are installed properly
+* Supported metals are currently limited to 3d, 4d, and 5d-based pure metals
 
 ---
 
 ## Citation
 
 If you use this package in your research, please cite:
-(Add citation or preprint here)
+Shyama Charan Mandal, Frank Abild-Pedersen, A Physics Informed Model for the Prediction of Surface Energies and the Shape of Metal Particles, iScience 2026, 29, 114430. (Link: 10.1016/j.isci.2025.114430)
