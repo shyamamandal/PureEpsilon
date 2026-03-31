@@ -92,16 +92,6 @@ print(PureEpsilon.available_metals_absolute_SE_error()) # shows the available me
 PureEpsilon.show_absolute_SE_error("Au")  # replace "Au" with any metal you want from the available one
 ```
 
-The epsilon-predicted surface energies of a whole range of surfaces from unique 100 to 555 facets can be obtained using the following setup.
-
-```python
-import PureEpsilon
-
-print("\n--- Predicted Surface Energy of 100 to 555 Unique Surfaces ((meV/Å²)) ---")
-print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces()) # shows the available metals
-PureEpsilon.show_surface_energy_predicted_all_surfaces("Rh")  # replace "Rh" with any metal you want from the available one
-```
-
 The epsilon-predicted total energies of a whole range of surfaces from unique 100 to 555 facets can be obtained using the following setup.
 
 ```python
@@ -110,6 +100,16 @@ import PureEpsilon
 print("\n--- Predicted Total Energy (All Surfaces) (eV) ---")
 print(PureEpsilon.available_metals_total_energy_predicted_all_surfaces()) # shows the available metals
 PureEpsilon.show_total_energy_predicted_all_surfaces("Ir")  # replace "Ir" with any metal you want from the available one
+```
+
+The epsilon-predicted surface energies of a whole range of surfaces from unique 100 to 555 facets can be obtained using the following setup.
+
+```python
+import PureEpsilon
+
+print("\n--- Predicted Surface Energy of 100 to 555 Unique Surfaces ((meV/Å²)) ---")
+print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces()) # shows the available metals
+PureEpsilon.show_surface_energy_predicted_all_surfaces("Rh")  # replace "Rh" with any metal you want from the available one
 ```
 
 The epsilon-parameters can be printed based on the coordination environment using the following setup.
