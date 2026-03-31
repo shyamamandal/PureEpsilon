@@ -77,7 +77,7 @@ The normalized error of the DFT calculated and epsilon-predicted total energies 
 ```python
 import PureEpsilon
 
-print("\n--- Normalized Absolute Total Energy Error (eV) ---")
+print("\n--- Normalized Absolute Total Energy Error (per atom in meV) ---")
 print(PureEpsilon.available_metals_normalized_absolute_SE_error()) # shows the available metals
 PureEpsilon.show_normalized_absolute_SE_error("Cu")  # replace "Cu" with any metal you want from the available one
 ```
