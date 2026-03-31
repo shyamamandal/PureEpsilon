@@ -53,6 +53,15 @@ PureEpsilon.show_predicted_surface_energy("Pd")  # replace "Pd" with any metal y
 ```
 
 ```python
+import PureEpsilon
+
+print("\n--- Absolute Surface Energy Error ---")
+print(PureEpsilon.available_metals_absolute_SE_error()) # shows the available metals
+PureEpsilon.show_absolute_SE_error("Au")  # replace "Au" with any metal you want from the available one
+```
+
+
+```python
 import os
 import PureEpsilon
 from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
