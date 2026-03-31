@@ -123,17 +123,16 @@ PureEpsilon.show_epsilon("Ti")  # replace "Ti" with any metal you want from the 
 ```
 
 
+
+
+
+
+
 ```python
 import os
 import PureEpsilon
 from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
 from PureEpsilon.energy_predictor import predict_structure_energy, predict_multiple_structures
-
-
-print("\n--- Epsilon Data ---")
-print(PureEpsilon.available_metals_epsilon())
-PureEpsilon.show_epsilon("Cu")  # replace "Cu" with any metal
-
 
 print("\n--- Bounds / MAE ---")
 print(PureEpsilon.available_metals_bounds())  # list all metals with bound MAE data
