@@ -52,6 +52,16 @@ print(PureEpsilon.available_metals_surface_energy()) # shows the available metal
 PureEpsilon.show_surface_energy("Pt")  # replace "Pt" with any metal you want from the available one
 ```
 
+The epsilon-predicted total energies of the training sets can be obtained using the following setup.
+
+```python
+import PureEpsilon
+
+print("\n--- Predicted Total Energy (eV) ---")
+print(PureEpsilon.available_metals_predicted_total_energy()) # shows the available metals
+PureEpsilon.show_predicted_total_energy("Os") # replace "Os" with any metal you want from the available one
+```
+
 The epsilon-predicted surface energies of the training sets can be obtained using the following setup.
 
 ```python
