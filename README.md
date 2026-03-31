@@ -87,10 +87,6 @@ print("\n--- Epsilon Data ---")
 print(PureEpsilon.available_metals_epsilon())
 PureEpsilon.show_epsilon("Cu")  # replace "Cu" with any metal
 
-print("\n--- Predicted Surface Energy (All Surfaces) ---")
-print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces())
-PureEpsilon.show_surface_energy_predicted_all_surfaces("Pt")  # replace "Pt" with any metal
-
 print("\n--- Total Energy (eV) ---")
 print(PureEpsilon.available_metals_total_energy())
 PureEpsilon.show_total_energy("Pt")  # replace "Pt" with any metal
