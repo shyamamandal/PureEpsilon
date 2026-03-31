@@ -32,6 +32,16 @@ pip install -r requirements.txt
 
 Here is a basic example one by one:
 
+The DFT calculated surface energies using beef-vdW functionals can be obtained using 
+
+'''python
+import PureEpsilon
+
+print("\n--- Surface Energy ---")
+print(PureEpsilon.available_metals_surface_energy()) # shows the available metals
+PureEpsilon.show_surface_energy("Pt")  # replace "Pt" with any metal you have from the available one
+'''
+
 ```python
 import os
 import PureEpsilon
