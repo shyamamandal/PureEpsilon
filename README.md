@@ -32,12 +32,22 @@ pip install -r requirements.txt
 
 Here is a basic example one by one:
 
+The DFT calculated total energies using beef-vdW functionals can be obtained using the following setup.
+
+```python
+import PureEpsilon
+
+print("\n--- DFT Calculated Total Energy (eV) using beef-vdW ---")
+print(PureEpsilon.available_metals_total_energy()) # shows the available metals
+PureEpsilon.show_total_energy("Re")  # replace "Re" with any metal you want from the available one
+```
+
 The DFT calculated surface energies using beef-vdW functionals can be obtained using the following setup.
 
 ```python
 import PureEpsilon
 
-print("\n--- Surface Energy ---")
+print("\n--- DFT calculated Surface Energy (meV/Å²) using beef-vdW ---")
 print(PureEpsilon.available_metals_surface_energy()) # shows the available metals
 PureEpsilon.show_surface_energy("Pt")  # replace "Pt" with any metal you want from the available one
 ```
@@ -47,7 +57,7 @@ The epsilon-predicted surface energies of the training sets can be obtained usin
 ```python
 import PureEpsilon
 
-print("\n--- Predicted Surface Energy ---")
+print("\n--- Predicted Surface Energy (meV/Å²) ---")
 print(PureEpsilon.available_metals_predicted_surface_energy()) # shows the available metals
 PureEpsilon.show_predicted_surface_energy("Pd")  # replace "Pd" with any metal you want from the available one
 ```
@@ -57,7 +67,7 @@ The error of the DFT calculated and epsilon-predicted surface energies of the tr
 ```python
 import PureEpsilon
 
-print("\n--- Absolute Surface Energy Error ---")
+print("\n--- Absolute Surface Energy Error (meV/Å²) ---")
 print(PureEpsilon.available_metals_absolute_SE_error()) # shows the available metals
 PureEpsilon.show_absolute_SE_error("Au")  # replace "Au" with any metal you want from the available one
 ```
