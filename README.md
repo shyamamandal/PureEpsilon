@@ -52,12 +52,24 @@ print(PureEpsilon.available_metals_predicted_surface_energy()) # shows the avail
 PureEpsilon.show_predicted_surface_energy("Pd")  # replace "Pd" with any metal you want from the available one
 ```
 
+The error of the DFT calculated and epsilon-predicted surface energies of the training sets can be obtained using the following setup.
+
 ```python
 import PureEpsilon
 
 print("\n--- Absolute Surface Energy Error ---")
 print(PureEpsilon.available_metals_absolute_SE_error()) # shows the available metals
 PureEpsilon.show_absolute_SE_error("Au")  # replace "Au" with any metal you want from the available one
+```
+
+The epsilon-predicted surface energies of a whole range of surfaces from unique 100 to 555 facets can be obtained using the following setup.
+
+```python
+import PureEpsilon
+
+print("\n--- Predicted Surface Energy (100 to 555 unique Surfaces) ---")
+print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces()) # shows the available metals
+PureEpsilon.show_surface_energy_predicted_all_surfaces("Rh")  # replace "Rh" with any metal you want from the available one
 ```
 
 
@@ -67,10 +79,6 @@ import PureEpsilon
 from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
 from PureEpsilon.energy_predictor import predict_structure_energy, predict_multiple_structures
 
-print("\n--- Absolute SE Error ---")
-print(PureEpsilon.available_metals_absolute_SE_error())
-PureEpsilon.show_absolute_SE_error("Au")  # replace "Au" with any metal
-
 print("\n--- Normalized Absolute Total Energy Error ---")
 print(PureEpsilon.available_metals_normalized_absolute_SE_error())
 PureEpsilon.show_normalized_absolute_SE_error("Ag")  # replace "Ag" with any metal
@@ -78,10 +86,6 @@ PureEpsilon.show_normalized_absolute_SE_error("Ag")  # replace "Ag" with any met
 print("\n--- Epsilon Data ---")
 print(PureEpsilon.available_metals_epsilon())
 PureEpsilon.show_epsilon("Cu")  # replace "Cu" with any metal
-
-print("\n--- Predicted Surface Energy ---")
-print(PureEpsilon.available_metals_predicted_surface_energy())
-PureEpsilon.show_predicted_surface_energy("Pt")  # replace "Pt" with any metal
 
 print("\n--- Predicted Surface Energy (All Surfaces) ---")
 print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces())
