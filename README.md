@@ -72,6 +72,16 @@ print(PureEpsilon.available_metals_predicted_surface_energy()) # shows the avail
 PureEpsilon.show_predicted_surface_energy("Pd")  # replace "Pd" with any metal you want from the available one
 ```
 
+The normalized error of the DFT calculated and epsilon-predicted total energies of the training sets can be obtained using the following setup.
+
+```python
+import PureEpsilon
+
+print("\n--- Normalized Absolute Total Energy Error (eV) ---")
+print(PureEpsilon.available_metals_normalized_absolute_SE_error()) # shows the available metals
+PureEpsilon.show_normalized_absolute_SE_error("Cu")  # replace "Cu" with any metal you want from the available one
+```
+
 The error of the DFT calculated and epsilon-predicted surface energies of the training sets can be obtained using the following setup.
 
 ```python
@@ -106,14 +116,6 @@ PureEpsilon.show_normalized_absolute_SE_error("Ag")  # replace "Ag" with any met
 print("\n--- Epsilon Data ---")
 print(PureEpsilon.available_metals_epsilon())
 PureEpsilon.show_epsilon("Cu")  # replace "Cu" with any metal
-
-print("\n--- Total Energy (eV) ---")
-print(PureEpsilon.available_metals_total_energy())
-PureEpsilon.show_total_energy("Pt")  # replace "Pt" with any metal
-
-print("\n--- Predicted Total Energy (eV) ---")
-print(PureEpsilon.available_metals_predicted_total_energy())
-PureEpsilon.show_predicted_total_energy("Pt")  # replace "Pt" with any metal
 
 print("\n--- Predicted Total Energy (All Surfaces) (eV) ---")
 print(PureEpsilon.available_metals_total_energy_predicted_all_surfaces())
