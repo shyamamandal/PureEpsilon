@@ -37,7 +37,7 @@ The DFT calculated total energies using beef-vdW functionals can be obtained usi
 ```python
 import PureEpsilon
 
-print("\n--- DFT Calculated Total Energy (eV) using beef-vdW ---")
+print("\n--- DFT Calculated Total Energy (eV) using beef-vdW Functional ---")
 print(PureEpsilon.available_metals_total_energy()) # shows the available metals
 PureEpsilon.show_total_energy("Re")  # replace "Re" with any metal you want from the available one
 ```
@@ -47,7 +47,7 @@ The DFT calculated surface energies using beef-vdW functionals can be obtained u
 ```python
 import PureEpsilon
 
-print("\n--- DFT calculated Surface Energy (meV/Å²) using beef-vdW ---")
+print("\n--- DFT calculated Surface Energy (meV/Å²) using beef-vdW Functional ---")
 print(PureEpsilon.available_metals_surface_energy()) # shows the available metals
 PureEpsilon.show_surface_energy("Pt")  # replace "Pt" with any metal you want from the available one
 ```
@@ -77,7 +77,7 @@ The epsilon-predicted surface energies of a whole range of surfaces from unique 
 ```python
 import PureEpsilon
 
-print("\n--- Predicted Surface Energy (100 to 555 unique Surfaces) ---")
+print("\n--- Predicted Surface Energy of 100 to 555 Unique Surfaces ((meV/Å²)) ---")
 print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces()) # shows the available metals
 PureEpsilon.show_surface_energy_predicted_all_surfaces("Rh")  # replace "Rh" with any metal you want from the available one
 ```
