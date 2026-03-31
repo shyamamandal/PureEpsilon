@@ -109,7 +109,17 @@ import PureEpsilon
 
 print("\n--- Predicted Total Energy (All Surfaces) (eV) ---")
 print(PureEpsilon.available_metals_total_energy_predicted_all_surfaces()) # shows the available metals
-PureEpsilon.show_total_energy_predicted_all_surfaces("Ir")  # replace "Rh" with any metal you want from the available one
+PureEpsilon.show_total_energy_predicted_all_surfaces("Ir")  # replace "Ir" with any metal you want from the available one
+```
+
+The epsilon-parameters can be printed based on the coordination environment using the following setup.
+
+```python
+import PureEpsilon
+
+print("\n--- Epsilon Data in eV ---")
+print(PureEpsilon.available_metals_epsilon()) # shows the available metals
+PureEpsilon.show_epsilon("Ti")  # replace "Ti" with any metal you want from the available one
 ```
 
 
@@ -119,17 +129,11 @@ import PureEpsilon
 from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
 from PureEpsilon.energy_predictor import predict_structure_energy, predict_multiple_structures
 
-print("\n--- Normalized Absolute Total Energy Error ---")
-print(PureEpsilon.available_metals_normalized_absolute_SE_error())
-PureEpsilon.show_normalized_absolute_SE_error("Ag")  # replace "Ag" with any metal
 
 print("\n--- Epsilon Data ---")
 print(PureEpsilon.available_metals_epsilon())
 PureEpsilon.show_epsilon("Cu")  # replace "Cu" with any metal
 
-print("\n--- Predicted Total Energy (All Surfaces) (eV) ---")
-print(PureEpsilon.available_metals_total_energy_predicted_all_surfaces())
-PureEpsilon.show_total_energy_predicted_all_surfaces("Pt")  # replace "Pt" with any metal
 
 print("\n--- Bounds / MAE ---")
 print(PureEpsilon.available_metals_bounds())  # list all metals with bound MAE data
