@@ -158,6 +158,34 @@ PureEpsilon.create_job_structure_epsilon("Ru") # Create folder for job submissio
 Once directory is created go to the folder and compute energy using the relevent method such as DFT (VASP or QE can compute the energies). The DFT calculated energies could be provided for the parameterization which could do the same thing what the package is supposed to do.
 If user is supposed to get the relevant information using different setting of the DFT calculations for the comparison of the relevant properties then it's highly recommended. Otherwise, the relevant comparative informations can be obtained using the stored epsilon parameters also.
 
+The package can be used for the prediction of total energy of any systems and it can be obtained using the following setup where the structure file is available in the directory or specif the directory. The considered forms of structure files are POSCAR, CONTCAR and xyz format. We are working on including more types of structure files. This can be used for the prediction of total energy of single as weel as multiple files and save the output in the working directory.
+
+```python
+import os
+import PureEpsilon
+from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
+from PureEpsilon.energy_predictor import predict_structure_energy, predict_multiple_structures
+
+cn_counts = compute_cn_matrix("POSCAR") # Can give the coordination number information of the structure file POSCAR
+cn_array = cn_matrix_as_array("CONTCAR") # Can give the coordination number information of the structure file POSCAR in array format
+
+print(cn_counts)
+print(cn_array)
+
+print("\n--- Compute Total Energy of the System in eV ---")
+energy = predict_structure_energy("POSCAR") # Predicts total energy of the file in eV unit
+print(f"Predicted energy: {energy:.4f} eV")
+
+folder = "." # The folder where multiple structures are present
+file_list = [os.path.join(folder, f) for f in os.listdir(folder)
+             if f.lower() in ["poscar","contcar"] or f.endswith(".xyz")]
+
+results = predict_multiple_structures(file_list)
+print(results)
+```
+
+The multiple files will create files with stored predicted total energies as E_cons_{file}.dat.
+
 
 
 ```python
