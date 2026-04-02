@@ -188,29 +188,11 @@ The multiple files will create files with stored predicted total energies as E_c
 
 
 
+
+
 ```python
 import os
 import PureEpsilon
-from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
-from PureEpsilon.energy_predictor import predict_structure_energy, predict_multiple_structures
-
-# Compute CN matrix
-cn_counts = compute_cn_matrix("POSCAR")
-cn_array = cn_matrix_as_array("Pt_wulff_dft.xyz")
-
-print(cn_counts)
-print(cn_array)
-
-
-energy = predict_structure_energy("POSCAR")
-print(f"Predicted energy: {energy:.4f} eV")
-
-folder = "."
-file_list = [os.path.join(folder, f) for f in os.listdir(folder)
-             if f.lower() in ["poscar","contcar"] or f.endswith(".xyz")]
-
-results = predict_multiple_structures(file_list)
-
 from PureEpsilon.surface_energy_predictor import predict_surface_energy
 
 gamma = predict_surface_energy("POSCAR")
