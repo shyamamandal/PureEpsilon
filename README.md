@@ -151,11 +151,6 @@ import PureEpsilon
 from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
 from PureEpsilon.energy_predictor import predict_structure_energy, predict_multiple_structures
 
-print("\n--- Bounds / MAE ---")
-print(PureEpsilon.available_metals_bounds())  # list all metals with bound MAE data
-PureEpsilon.show_bounds("Pt")                # show all bounds and MAE for Pt (replace as needed)
-PureEpsilon.show_min_mae("Pt")              # show the minimum MAE and corresponding bounds
-
 print("\n--- Prints all the available metals within POSCAR file ---")
 print(PureEpsilon.available_metals_poscar())
 
