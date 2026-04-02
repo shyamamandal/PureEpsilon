@@ -163,25 +163,6 @@ import PureEpsilon
 from PureEpsilon.coordination import compute_cn_matrix, cn_matrix_as_array
 from PureEpsilon.energy_predictor import predict_structure_energy, predict_multiple_structures
 
-print("\n--- Prints all the available metals within POSCAR file ---")
-print(PureEpsilon.available_metals_poscar())
-
-print("\n--- Visualize a specific surface facet or bulk ---")
-#PureEpsilon.visualize_poscar("Cu", hkl="111")
-#PureEpsilon.visualize_poscar("Cu")  # bulk
-
-print("\n--- Copy a specific POSCAR to current folder ---")
-PureEpsilon.copy_poscar("Pt", hkl="100")
-
-print("\n--- Visualize all POSCARs of a metal ---")
-#PureEpsilon.visualize_all_poscars("Ni")
-
-print("\n--- Create organized directory for job submission (selected facets + bulk) ---")
-#PureEpsilon.create_job_structure("Cu")
-
-print("\n--- Create organized directory for epsilon POSCARs (whitelist only) ---")
-#PureEpsilon.create_job_structure_epsilon("Cu")
-
 # Compute CN matrix
 cn_counts = compute_cn_matrix("POSCAR")
 cn_array = cn_matrix_as_array("Pt_wulff_dft.xyz")
