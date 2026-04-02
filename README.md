@@ -155,7 +155,7 @@ print("\n--- Create organized directory for epsilon parameterization POSCARs ---
 PureEpsilon.create_job_structure_epsilon("Ru") # Create folder for job submission related to the epsilon parameterization (replace metal based on the requirements)
 ```
 
-
+Once directory is created go to the folder and compute energy using the relevent method such as using DFT methods such as VASP. The DFT calculated energies could be provided for the parameterization which could do the same thing what the package is supposed to do.
 
 
 
