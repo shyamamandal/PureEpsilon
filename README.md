@@ -156,7 +156,7 @@ PureEpsilon.create_job_structure_epsilon("Ru") # Create folder for job submissio
 ```
 
 Once directory is created go to the folder and compute energy using the relevent method such as DFT (VASP or QE can compute the energies). The DFT calculated energies could be provided for the parameterization which could do the same thing what the package is supposed to do.
-If user is supposed to get the relevant information using different setting of the DFT calculations for the comparison of the relevant properties then it's highly recommended. Otherwise, the relevant informations can be obtained using the stored epsilon parameters also.
+If user is supposed to get the relevant information using different setting of the DFT calculations for the comparison of the relevant properties then it's highly recommended. Otherwise, the relevant comparative informations can be obtained using the stored epsilon parameters also.
 
 
 
