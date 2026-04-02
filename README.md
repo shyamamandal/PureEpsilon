@@ -122,9 +122,26 @@ print(PureEpsilon.available_metals_epsilon()) # shows the available metals
 PureEpsilon.show_epsilon("Ti")  # replace "Ti" with any metal you want from the available one
 ```
 
+The the bounds along with the mean absolute errors can be obtained using the following setup where the most useful bound can also be extracted.
 
+```python
+import PureEpsilon
 
+print("\n--- Bounds / MAE ---")
+print(PureEpsilon.available_metals_bounds())  # list all metals with bound MAE data
+PureEpsilon.show_bounds("Au")                # show all bounds and MAE for Au (replace based on the requirements)
+PureEpsilon.show_min_mae("Au")              # show the minimum MAE and corresponding bounds of the metal Au (replace based on the requirements)
+```
 
+The sample structure files (POSCARs) can be accessed using the following setup.
+
+```python
+import PureEpsilon
+
+print("\n--- Epsilon Data in eV ---")
+print(PureEpsilon.available_metals_epsilon()) # shows the available metals
+PureEpsilon.show_epsilon("Ti")  # replace "Ti" with any metal you want from the available one
+```
 
 
 
