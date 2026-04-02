@@ -138,9 +138,21 @@ The sample structure files (POSCARs) can be accessed using the following setup.
 ```python
 import PureEpsilon
 
-print("\n--- Epsilon Data in eV ---")
-print(PureEpsilon.available_metals_epsilon()) # shows the available metals
-PureEpsilon.show_epsilon("Ti")  # replace "Ti" with any metal you want from the available one
+print("\n--- Prints all the available metals within POSCAR file ---")
+print(PureEpsilon.available_metals_poscar()) # shows the available metals
+
+print("\n--- Visualize a specific surface facet or bulk ---")
+PureEpsilon.visualize_poscar("Zr", hkl="111") # Visualize Zr 111 surface facet (replace metal based on the requirements)
+PureEpsilon.visualize_poscar("W")  # Visualize W bulk (3*3*3) structure (replace metal based on the requirements)
+
+print("\n--- Copy a specific POSCAR to current folder ---")
+PureEpsilon.copy_poscar("V", hkl="100") # Get the V 100 POSCAR in the current folder (replace metal based on the requirements)
+
+print("\n--- Visualize all POSCARs of a metal ---")
+PureEpsilon.visualize_all_poscars("Ni") # Visualize all Ni sample POSCARs (replace metal based on the requirements)
+
+print("\n--- Create organized directory for epsilon parameterization POSCARs ---")
+PureEpsilon.create_job_structure_epsilon("Ru") # Create folder for job submission related to the epsilon parameterization (replace metal based on the requirements)
 ```
 
 
