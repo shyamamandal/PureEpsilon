@@ -69,7 +69,7 @@ import PureEpsilon
 
 print("\n--- Predicted Surface Energy (meV/Å²) ---")
 print(PureEpsilon.available_metals_predicted_surface_energy()) # shows the available metals
-PureEpsilon.show_predicted_surface_energy("Pd")  # replace "Pd" with any metal you want from the available one
+PureEpsilon.show_predicted_surface_energy("Pd")  # Replace "Pd" with any metal you want from the available one
 ```
 
 The normalized error of the DFT calculated and epsilon-predicted total energies of the training sets can be obtained using the following setup.
