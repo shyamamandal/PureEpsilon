@@ -38,8 +38,8 @@ The DFT calculated total energies using beef-vdW functionals can be obtained usi
 import PureEpsilon
 
 print("\n--- DFT Calculated Total Energy (eV) using beef-vdW Functional ---")
-print(PureEpsilon.available_metals_total_energy()) # shows the available metals
-PureEpsilon.show_total_energy("Re")  # replace "Re" with any metal you want from the available one
+print(PureEpsilon.available_metals_total_energy()) # Shows the available metals
+PureEpsilon.show_total_energy("Re")  # Replace "Re" with any metal you want from the available one
 ```
 
 The DFT calculated surface energies using beef-vdW functionals can be obtained using the following setup.
@@ -48,8 +48,8 @@ The DFT calculated surface energies using beef-vdW functionals can be obtained u
 import PureEpsilon
 
 print("\n--- DFT calculated Surface Energy (meV/Å²) using beef-vdW Functional ---")
-print(PureEpsilon.available_metals_surface_energy()) # shows the available metals
-PureEpsilon.show_surface_energy("Pt")  # replace "Pt" with any metal you want from the available one
+print(PureEpsilon.available_metals_surface_energy()) # Shows the available metals
+PureEpsilon.show_surface_energy("Pt")  # Replace "Pt" with any metal you want from the available one
 ```
 
 The epsilon-predicted total energies of the training sets can be obtained using the following setup.
@@ -58,8 +58,8 @@ The epsilon-predicted total energies of the training sets can be obtained using 
 import PureEpsilon
 
 print("\n--- Predicted Total Energy (eV) ---")
-print(PureEpsilon.available_metals_predicted_total_energy()) # shows the available metals
-PureEpsilon.show_predicted_total_energy("Os") # replace "Os" with any metal you want from the available one
+print(PureEpsilon.available_metals_predicted_total_energy()) # Shows the available metals
+PureEpsilon.show_predicted_total_energy("Os") # Replace "Os" with any metal you want from the available one
 ```
 
 The epsilon-predicted surface energies of the training sets can be obtained using the following setup.
@@ -68,7 +68,7 @@ The epsilon-predicted surface energies of the training sets can be obtained usin
 import PureEpsilon
 
 print("\n--- Predicted Surface Energy (meV/Å²) ---")
-print(PureEpsilon.available_metals_predicted_surface_energy()) # shows the available metals
+print(PureEpsilon.available_metals_predicted_surface_energy()) # Shows the available metals
 PureEpsilon.show_predicted_surface_energy("Pd")  # Replace "Pd" with any metal you want from the available one
 ```
 
@@ -78,8 +78,8 @@ The normalized error of the DFT calculated and epsilon-predicted total energies 
 import PureEpsilon
 
 print("\n--- Normalized Absolute Total Energy Error (per atom in meV) ---")
-print(PureEpsilon.available_metals_normalized_absolute_SE_error()) # shows the available metals
-PureEpsilon.show_normalized_absolute_SE_error("Cu")  # replace "Cu" with any metal you want from the available one
+print(PureEpsilon.available_metals_normalized_absolute_SE_error()) # Shows the available metals
+PureEpsilon.show_normalized_absolute_SE_error("Cu")  # Replace "Cu" with any metal you want from the available one
 ```
 
 The error of the DFT calculated and epsilon-predicted surface energies of the training sets can be obtained using the following setup.
@@ -88,8 +88,8 @@ The error of the DFT calculated and epsilon-predicted surface energies of the tr
 import PureEpsilon
 
 print("\n--- Absolute Surface Energy Error (meV/Å²) ---")
-print(PureEpsilon.available_metals_absolute_SE_error()) # shows the available metals
-PureEpsilon.show_absolute_SE_error("Au")  # replace "Au" with any metal you want from the available one
+print(PureEpsilon.available_metals_absolute_SE_error()) # Shows the available metals
+PureEpsilon.show_absolute_SE_error("Au")  # Replace "Au" with any metal you want from the available one
 ```
 
 The epsilon-predicted total energies of a whole range of surfaces from unique 100 to 555 facets can be obtained using the following setup.
@@ -98,8 +98,8 @@ The epsilon-predicted total energies of a whole range of surfaces from unique 10
 import PureEpsilon
 
 print("\n--- Predicted Total Energy (All Surfaces) (eV) ---")
-print(PureEpsilon.available_metals_total_energy_predicted_all_surfaces()) # shows the available metals
-PureEpsilon.show_total_energy_predicted_all_surfaces("Ir")  # replace "Ir" with any metal you want from the available one
+print(PureEpsilon.available_metals_total_energy_predicted_all_surfaces()) # Shows the available metals
+PureEpsilon.show_total_energy_predicted_all_surfaces("Ir")  # Replace "Ir" with any metal you want from the available one
 ```
 
 The epsilon-predicted surface energies of a whole range of surfaces from unique 100 to 555 facets can be obtained using the following setup.
@@ -108,8 +108,8 @@ The epsilon-predicted surface energies of a whole range of surfaces from unique 
 import PureEpsilon
 
 print("\n--- Predicted Surface Energy of 100 to 555 Unique Surfaces ((meV/Å²)) ---")
-print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces()) # shows the available metals
-PureEpsilon.show_surface_energy_predicted_all_surfaces("Rh")  # replace "Rh" with any metal you want from the available one
+print(PureEpsilon.available_metals_surface_energy_predicted_all_surfaces()) # Shows the available metals
+PureEpsilon.show_surface_energy_predicted_all_surfaces("Rh")  # Replace "Rh" with any metal you want from the available one
 ```
 
 The epsilon-parameters can be printed based on the coordination environment using the following setup.
@@ -118,8 +118,8 @@ The epsilon-parameters can be printed based on the coordination environment usin
 import PureEpsilon
 
 print("\n--- Epsilon Data in eV ---")
-print(PureEpsilon.available_metals_epsilon()) # shows the available metals
-PureEpsilon.show_epsilon("Ti")  # replace "Ti" with any metal you want from the available one
+print(PureEpsilon.available_metals_epsilon()) # Shows the available metals
+PureEpsilon.show_epsilon("Ti")  # Replace "Ti" with any metal you want from the available one
 ```
 
 The the bounds along with the mean absolute errors can be obtained using the following setup where the most useful bound can also be extracted.
@@ -128,9 +128,9 @@ The the bounds along with the mean absolute errors can be obtained using the fol
 import PureEpsilon
 
 print("\n--- Bounds / MAE ---")
-print(PureEpsilon.available_metals_bounds())  # list all metals with bound MAE data
-PureEpsilon.show_bounds("Au")                # show all bounds and MAE for Au (replace based on the requirements)
-PureEpsilon.show_min_mae("Au")              # show the minimum MAE and corresponding bounds of the metal Au (replace based on the requirements)
+print(PureEpsilon.available_metals_bounds())  # List all metals with bound MAE data
+PureEpsilon.show_bounds("Au")                # Show all bounds and MAE for Au (replace based on the requirements)
+PureEpsilon.show_min_mae("Au")              # Show the minimum MAE and corresponding bounds of the metal Au (replace based on the requirements)
 ```
 
 The sample structure files (POSCARs) can be accessed using the following setup.
@@ -139,7 +139,7 @@ The sample structure files (POSCARs) can be accessed using the following setup.
 import PureEpsilon
 
 print("\n--- Prints all the available metals within POSCAR file ---")
-print(PureEpsilon.available_metals_poscar()) # shows the available metals
+print(PureEpsilon.available_metals_poscar()) # Shows the available metals
 
 print("\n--- Visualize a specific surface facet or bulk ---")
 PureEpsilon.visualize_poscar("Zr", hkl="111") # Visualize Zr 111 surface facet (replace metal based on the requirements)
