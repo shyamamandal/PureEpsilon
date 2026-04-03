@@ -195,7 +195,7 @@ import PureEpsilon
 from PureEpsilon.surface_energy_predictor import predict_surface_energy, predict_multiple_surface_energies
 
 print("\n--- Compute Surface Energy of the System in eV/Å² ---")
-gamma = predict_surface_energy("POSCAR")
+gamma = predict_surface_energy("POSCAR") # The file name can be changed based on the requirements.
 print("Surface Energy:", gamma, "eV/Å²")
 
 folder = "." # The folder where multiple structures are present
