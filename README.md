@@ -186,6 +186,41 @@ print(results)
 
 The multiple files will create files with stored predicted total energies as E_cons_{file}.dat.
 
+In the case of multiple xyz files we can compute the total energies and the predicted total energies can be saved in a .dat file with structure names number of atoms and predicted total energies using the following setup
+
+```python
+import os
+from ase.io import read
+from PureEpsilon.energy_predictor import predict_structure_energy
+
+folder = "."  # The working directory or you can specify your directory
+
+results = []
+
+for f in os.listdir(folder):
+    if f.endswith(".xyz") or f.lower() in ["poscar", "contcar"]:
+        file_path = os.path.join(folder, f)
+
+        try:
+            atoms = read(file_path)
+            natoms = len(atoms)
+            energy = predict_structure_energy(file_path)
+            results.append((f, natoms, energy))
+
+            print(f"{f}: Atoms = {natoms}, Energy = {energy:.4f} eV")
+
+        except Exception as e:
+            print(f"Skipping {f}: {e}")
+
+results.sort(key=lambda x: x[1])
+
+with open("energy_vs_atoms.dat", "w") as out:
+    out.write("# File  N_atoms  Energy(eV)\n")
+    for f, n, e in results:
+        out.write(f"{f}  {n}  {e:.6f}\n")
+
+print("\nData saved to energy_vs_atoms.dat")
+```
 
 The package can be used for the prediction of surface energy of any surface structures and it can be obtained using the following setup where the structure file is available in the directory or specific directory. The considered forms of structure files are POSCAR, CONTCAR and xyz format. We are working on including more types of structure files. This can be used for the prediction of surface energy of single as weel as multiple files and save the output in the working directory.
 
