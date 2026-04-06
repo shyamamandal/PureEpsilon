@@ -2,6 +2,8 @@ import numpy as np
 from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader, AbsoluteSENormalizedErrorLoader, EpsilonDataLoader, PredictedSurfaceEnergyLoader, SurfaceEnergyPredictedAllSurfacesLoader, TotalEnergyLoader, PredictedTotalEnergyLoader, TotalEnergyPredictedAllSurfacesLoader, BoundMAELoader
 from .wulff import generate_wulff_shape
 
+__all__ = ["generate_wulff_shape"]
+
 _surface_loader = SurfaceEnergyLoader()
 _abs_error_loader = AbsoluteSEErrorLoader()
 _norm_abs_error_loader = AbsoluteSENormalizedErrorLoader()
