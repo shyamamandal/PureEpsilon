@@ -243,6 +243,20 @@ print(results)
 
 The multiple files will create files with stored predicted surface energies as surface_energy_{file}.dat.
 
+The package can be used for obtaining metal particle shapes by using following setup.
+
+```python
+import PureEpsilon
+
+# Default consider 1000 atoms
+PureEpsilon.generate_wulff_shape("Pt") # Consider calculated surface energies
+
+# User overrides number of atoms
+PureEpsilon.generate_wulff_shape("Au", natoms=1500) # Consider calculated surface energies but only upto 320 facet
+
+# Predicted surface energies
+PureEpsilon.generate_wulff_shape("Pd", natoms=2500, source="predicted") # Consider predicted surface energies upto 544 facet
+```
 
 
 
