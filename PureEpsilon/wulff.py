@@ -1,105 +1,114 @@
-import os
 from wulffpack import SingleCrystal
-from ase.io import write
-from ase.build import bulk
-import importlib.resources as pkg_resources
-import warnings
+from ase.io import write, read
+from ase import Atoms
+from ase.visualize import view
+import os
 
+# List of metals and their lattice constants
 metal_list = [
-    "Ti", "V", "Cr", "Mn", "Cu", "Ag", "Au", "Pt", "Pd",
-    "Ni", "Co", "Fe", "Rh", "Ir", "Ru", "Os", "Nb", "Mo",
-    "Tc", "Hf", "Ta", "Re", "Zr", "W"
+    "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zr", "Nb", "Mo", "Tc", "Ru",
+    "Rh", "Pd", "Ag", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au"
 ]
 
-fcc_lattice_constants = {
-    'Ti': 4.08, 'V': 3.80, 'Cr': 3.61, 'Mn': 3.50, 'Fe': 3.46,
-    'Co': 3.46, 'Ni': 3.53, 'Cu': 3.67, 'Zr': 4.54, 'Nb': 4.24,
-    'Mo': 4.00, 'Tc': 3.87, 'Ru': 3.81, 'Rh': 3.85, 'Pd': 3.98,
-    'Ag': 4.20, 'Hf': 4.46, 'Ta': 4.21, 'W': 4.02, 'Re': 3.91,
-    'Os': 3.86, 'Ir': 3.88, 'Pt': 3.99, 'Au': 4.21
+lattice_constant = {
+    'Ti': 4.08, 'V': 3.80, 'Cr': 3.61, 'Mn': 3.50, 'Fe': 3.46, 'Co': 3.46,
+    'Ni': 3.53, 'Cu': 3.67, 'Zr': 4.54, 'Nb': 4.24, 'Mo': 4.00, 'Tc': 3.87,
+    'Ru': 3.81, 'Rh': 3.85, 'Pd': 3.98, 'Ag': 4.20, 'Hf': 4.46, 'Ta': 4.21,
+    'W': 4.02, 'Re': 3.91, 'Os': 3.86, 'Ir': 3.88, 'Pt': 3.99, 'Au': 4.21
 }
 
-def parse_se_file(input_file):
+default = 4.00  # default lattice constant used by WulffPack if unspecified
+
+# ---- Helper: build paths to data ----
+def get_data_path(*paths):
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(base_dir, *paths)
+
+# ---- Read surface energies from .dat file ----
+def read_surface_energies(filename):
     surface_energies = {}
-    with open(input_file, "r") as f:
+    with open(filename, 'r') as f:
         for line in f:
             line = line.strip()
-            if not line or line.startswith("#"):
+            if not line or line.startswith('#'):
                 continue
             parts = line.split()
-            if len(parts) < 2:
-                continue
             hkl_str = parts[0]
-            energy = float(parts[1])
-            if "_" in hkl_str:
-                hkl_str = hkl_str.split("_")[0]
-            if hkl_str.isdigit() and len(hkl_str) == 3:
-                indices = tuple(int(x) for x in hkl_str)
-            else:
-                hkl_str = hkl_str.replace(",", " ")
-                indices = tuple(int(x) for x in hkl_str.split())
-            if len(indices) == 3:
-                surface_energies[indices] = energy
+            if hkl_str == "111_5":  # skip reconstructed surface
+                continue
+            energy_meV = float(parts[1])
+            energy_eV = energy_meV / 1000.0  # convert meV → eV
+            hkl = tuple(int(x) for x in hkl_str)
+            surface_energies[hkl] = energy_eV
     return surface_energies
 
-def fix_xyz_metal_symbol(xyz_file, metal):
-    with open(xyz_file, "r") as f:
-        lines = f.readlines()
-    for i in range(2, len(lines)):
-        parts = lines[i].split()
-        if parts[0] == "Au":
-            parts[0] = metal
-        lines[i] = " ".join(parts) + "\n"
-    with open(xyz_file, "w") as f:
-        f.writelines(lines)
+# ---- Main Wulff function ----
+def generate_wulff_shape(metal: str, natoms: int = 1000, source: str = "calculated", view_particle: bool = True):
+    """
+    Generate a Wulff particle for a given metal.
 
-def generate_wulff_shape(metal, source="calculated", se_file=None, normalize=True):
+    Parameters
+    ----------
+    metal : str
+        Metal symbol, e.g., "Pt"
+    natoms : int
+        Number of atoms (default 2000)
+    source : str
+        "predicted" or "calculated" surface energies
+    view_particle : bool
+        Whether to open ASE viewer
+    """
+    metal = metal.capitalize()
     if metal not in metal_list:
-        raise ValueError(f"{metal} not supported: {metal_list}")
+        raise ValueError(f"Metal {metal} not recognized. Must be one of {metal_list}")
 
-    if se_file is not None:
-        input_file = se_file
-    elif source == "calculated":
-        input_file = pkg_resources.files("PureEpsilon") / "Necessary_files" / "Surface_energy" / f"{metal}_SE.dat"
-        if not input_file.exists():
-            raise FileNotFoundError(f"Packaged DFT SE file not found for {metal}")
-    elif source == "predicted":
-        input_file = pkg_resources.files("PureEpsilon") / "Necessary_files" / "Surface_energy_predicted_all_surfaces" / f"{metal}_predicted_SE_all.dat"
-        if not input_file.exists():
-            raise FileNotFoundError(f"Packaged predicted SE file not found for {metal}")
+    # ---- Determine file paths ----
+    predicted_path = get_data_path(
+        "Necessary_files",
+        "Surface_energy_predicted_all_surfaces",
+        f"{metal}_predicted_SE_all.dat"
+    )
+    calculated_path = get_data_path(
+        "Necessary_files",
+        "Surface_energy",
+        f"{metal}_SE.dat"
+    )
+
+    # ---- Choose source file ----
+    if source == "predicted":
+        if not os.path.exists(predicted_path):
+            raise FileNotFoundError(f"Predicted surface energy file not found: {predicted_path}")
+        filename = predicted_path
     else:
-        raise ValueError("source must be 'calculated' or 'predicted'")
+        if not os.path.exists(calculated_path):
+            raise FileNotFoundError(f"Calculated surface energy file not found: {calculated_path}")
+        filename = calculated_path
 
-    surface_energies = parse_se_file(str(input_file))
-    if not surface_energies:
-        raise ValueError("No valid surface energies found in the file")
+    surface_energies = read_surface_energies(filename)
 
-    if normalize:
-        min_energy = min(surface_energies.values())
-        surface_energies = {k: v / min_energy for k, v in surface_energies.items()}
+    # ---- Create Wulff particle ----
+    particle = SingleCrystal(surface_energies, natoms=natoms)
+    if view_particle:
+        particle.view()
 
-    a = fcc_lattice_constants.get(metal)
-    if a is not None:
-        primitive = bulk(metal, "fcc", a=a)
-    else:
-        primitive = None  # fallback to default Au lattice
+    # ---- Save temporary xyz ----
+    temp_xyz = f"{metal}_wulff_temp.xyz"
+    write(temp_xyz, particle.atoms)
 
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", category=DeprecationWarning)
-        if primitive is not None:
-            particle = SingleCrystal(surface_energies=surface_energies, primitive_structure=primitive)
-        else:
-            particle = SingleCrystal(surface_energies=surface_energies)
+    # ---- Read temporary xyz ----
+    atoms = read(temp_xyz)
 
-    tag = "dft" if source == "calculated" else "pred" if source == "predicted" else "custom"
-    output_png = f"{metal}_wulff_{tag}.png"
-    output_xyz = f"{metal}_wulff_{tag}.xyz"
+    # ---- Fix metal identity ----
+    atoms.set_chemical_symbols([metal] * len(atoms))
 
-    particle.view(save_as=output_png)
-    write(output_xyz, particle.atoms)
-    fix_xyz_metal_symbol(output_xyz, metal)
+    # ---- Scale coordinates based on lattice constant ----
+    scaling_factor = lattice_constant.get(metal, default) / default
+    for i in range(len(atoms)):
+        atoms.positions[i] *= scaling_factor
 
-    print(f"Saved: {output_png}")
-    print(f"Saved: {output_xyz}")
+    # ---- Save final xyz and view ----
+    final_xyz = f"{metal}_wulff.xyz"
+    write(final_xyz, atoms)
+    print(f"Generated Wulff shape: {final_xyz} with {len(atoms)} atoms (scaled by {scaling_factor:.3f})")
 
-    return particle
+    return atoms
