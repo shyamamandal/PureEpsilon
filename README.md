@@ -255,24 +255,9 @@ PureEpsilon.generate_wulff_shape("Pt") # Consider calculated surface energies
 PureEpsilon.generate_wulff_shape("Au", natoms=1500) # Consider calculated surface energies but only upto 320 facet
 
 # Predicted surface energies
-PureEpsilon.generate_wulff_shape("Pd", natoms=2500, source="predicted") # Consider predicted surface energies upto 544 facet
+PureEpsilon.generate_wulff_shape("Pd", natoms=2500, source="predicted") # Consider predicted surface energies upto 544 facet hence more robust
 ```
 
-
-
-```python
-import os
-import PureEpsilon
-
-# DFT (default)
-PureEpsilon.generate_wulff_shape("Pt")
-
-# Predicted
-PureEpsilon.generate_wulff_shape("Pt", source="predicted")
-
-# Custom SE file anywhere
-#PureEpsilon.generate_wulff_shape("Pt", se_file="/home/user/Pt_custom_SE.dat")
-```
 
 ---
 
