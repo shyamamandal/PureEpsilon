@@ -243,7 +243,7 @@ print(results)
 
 The multiple files will create files with stored predicted surface energies as surface_energy_{file}.dat.
 
-The package can be used for obtaining metal particle shapes by using following setup.
+The package can be used for obtaining metal particle shapes by using following setup. After this user should consider {Metal}_wulff.xyz as the relevant xyz of the metal particle shape. The {Metal}_wulff_temp.xyz consider Au as a metal all the cases and 4.00 angstrom as default lattice constant. However, it has been fixed where {Metal}_wulff.xyz consider actual lattice constant of the considered metal which were obained using beef-vdW function considering equation of states method.
 
 ```python
 import PureEpsilon
