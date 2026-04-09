@@ -30,7 +30,7 @@ def compute_cn_matrix(file_path, cutoff_factor=None):
         CN = len(neighbors_idx)
         if CN == 12:
             neighbor_CNs = [len(nl.get_neighbors(j)[0]) for j in neighbors_idx]
-            key = "12-bulk" if all(n == 12 for n in neighbor_CNs) else "12-subsurface"
+            key = "12-bulk" if all(n in [11, 12] for n in neighbor_CNs) else "12-subsurface"
         else:
             key = CN
         if key in cn_counts:
