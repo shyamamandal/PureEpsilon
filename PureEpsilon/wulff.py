@@ -31,7 +31,7 @@ def read_surface_energies(filename):
                 continue
             parts = line.split()
             hkl_str = parts[0]
-            if hkl_str == "111_5":  # skip reconstructed surface
+            if hkl_str == ["111_5", "100_4"]:  # skip reconstructed surface
                 continue
             energy_meV = float(parts[1])
             energy_eV = energy_meV / 1000.0  # convert meV → eV
