@@ -45,6 +45,6 @@ def compute_cn_matrix(file_path, cutoff_factor=None):
 
 def cn_matrix_as_array(file_path, cutoff_factor=None):
     result = compute_cn_matrix(file_path, cutoff_factor)
-    keys_order = [4, 5, 6, 7, 8, 9, 10, 11, "12-bulk", "12-subsurface"]
+    keys_order = [4, 5, 6, 7, 8, 9, 10, 11, "12-subsurface", "12-bulk"]
     arr = np.array([result[k] for k in keys_order], dtype=float).reshape(1, -1)
     return arr
