@@ -80,7 +80,7 @@ class POSCARManager:
 
     def create_job_structure_epsilon(self, metal):
         whitelist = [
-            "POSCAR_100", "POSCAR_110", "POSCAR_111", "POSCAR_111_5",
+            "POSCAR_100", "POSCAR_100_4", "POSCAR_110", "POSCAR_111", "POSCAR_111_5",
             "POSCAR_210", "POSCAR_211", "POSCAR_221",
             "POSCAR_310", "POSCAR_311", "POSCAR_320",
             "POSCAR_bulk"
