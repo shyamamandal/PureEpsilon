@@ -20,7 +20,7 @@ def compute_cn_matrix(file_path, cutoff_factor=None):
         metal = atoms[0].symbol
         cutoff_factor = 1.0 if metal == "Ti" else 1.01
 
-    cn_counts = {4:0, 5:0, 6:0, 7:0, 8:0, 9:0, 10:0, 11:0, "12-bulk":0, "12-subsurface":0}
+    cn_counts = {4:0, 5:0, 6:0, 7:0, 8:0, 9:0, 10:0, 11:0, "12-subsurface":0, "12-bulk":0}
 
     radii = [covalent_radii[a.number] for a in atoms]
     cutoffs = [cutoff_factor * r for r in radii]
