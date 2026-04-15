@@ -23,7 +23,7 @@ def get_bulk_energy_per_atom(metal):
         return None
     try:
         epsilon = np.loadtxt(epsilon_file)
-        bulk_energy = epsilon[-2]
+        bulk_energy = epsilon[-1]
         return float(bulk_energy)
     except Exception as e:
         print(f"Failed to load bulk epsilon: {e}")
