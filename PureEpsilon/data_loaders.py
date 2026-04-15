@@ -82,8 +82,8 @@ class EpsilonDataLoader:
     def __init__(self):
         self.data_dir = files("PureEpsilon.Necessary_files.Epsilon_dat")
         self.surface_labels = [
-            "1-5", "6", "7", "8", "9", "10",
-            "12-bulk", "12-subsurface"
+            "1-4", "5", "6", "7", "8", "9", "10",
+            "12-subsurface", "12-bulk"
         ]
 
     def load(self, metal):
@@ -111,6 +111,7 @@ class EpsilonDataLoader:
             if f.name.startswith("Epsilon_Cons_") and f.name.endswith(".dat")
         ]
         return sorted(metals)
+
 
 class PredictedSurfaceEnergyLoader:
     def __init__(self):
