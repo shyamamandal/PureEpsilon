@@ -190,36 +190,51 @@ In the case of multiple xyz files we can compute the total energies and the pred
 
 ```python
 import os
+import numpy as np
 from ase.io import read
+
+import PureEpsilon
+from PureEpsilon.coordination import cn_matrix_as_array
 from PureEpsilon.energy_predictor import predict_structure_energy
 
-folder = "."  # The working directory or you can specify your directory
+folder = "."
 
 results = []
 
-for f in os.listdir(folder):
-    if f.endswith(".xyz") or f.lower() in ["poscar", "contcar"]:
-        file_path = os.path.join(folder, f)
+for file in os.listdir(folder):
+    if file.endswith(".xyz"):
+        filepath = os.path.join(folder, file)
 
         try:
-            atoms = read(file_path)
-            natoms = len(atoms)
-            energy = predict_structure_energy(file_path)
-            results.append((f, natoms, energy))
+            atoms = read(filepath)
+            num_atoms = len(atoms)
 
-            print(f"{f}: Atoms = {natoms}, Energy = {energy:.4f} eV")
+            cn_array = np.array(cn_matrix_as_array(filepath))
+            cn_sum = np.sum(cn_array)
+
+            if np.isclose(cn_sum, num_atoms):
+                energy = predict_structure_energy(filepath)
+
+                results.append((file, num_atoms, energy))
+
+                print(f"{file} | atoms={num_atoms} | energy={energy:.4f}")
+
+            else:
+                print(f"Skipped {file} (CN mismatch)")
 
         except Exception as e:
-            print(f"Skipping {f}: {e}")
+            print(f"Error processing {file}: {e}")
 
 results.sort(key=lambda x: x[1])
 
-with open("energy_vs_atoms.dat", "w") as out:
-    out.write("# File  N_atoms  Energy(eV)\n")
-    for f, n, e in results:
-        out.write(f"{f}  {n}  {e:.6f}\n")
+output_file = "energy_vs_atoms.dat"
 
-print("\nData saved to energy_vs_atoms.dat")
+with open(output_file, "w") as f:
+    f.write("# file   num_atoms   energy(eV)\n")
+    for file, natoms, energy in results:
+        f.write(f"{file}   {natoms}   {energy:.6f}\n")
+
+print(f"\n Saved results to {output_file}")
 ```
 
 The package can be used for the prediction of surface energy of any surface structures and it can be obtained using the following setup where the structure file is available in the directory or specific directory. The considered forms of structure files are POSCAR, CONTCAR and xyz format. We are working on including more types of structure files. This can be used for the prediction of surface energy of single as weel as multiple files and save the output in the working directory.
