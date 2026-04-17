@@ -187,6 +187,7 @@ print(results)
 The multiple files will create files with stored predicted total energies as E_cons_{file}.dat.
 
 In the case of multiple xyz files we can compute the total energies and the predicted total energies can be saved in a .dat file with structure names number of atoms and predicted total energies using the following setup
+At first coordination matrix is matched with the number of atoms once it matches it compute the total energies.
 
 ```python
 import os
