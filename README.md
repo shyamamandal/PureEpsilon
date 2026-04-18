@@ -279,15 +279,16 @@ PureEpsilon.generate_wulff_shape("Pd", natoms=2500, source="predicted") # Consid
 
 ## Features
 
-* Can predict **total energies** of metallic systems
+* Access and predict **total energies** of metallic systems
 * Access and predict **surface energies** for different facets
 * Generate **Wulff shapes** for supported metals using calculated and predicted surface energies
+* The material stability can be explained
 
 ---
 
 ## Data and Structures
 
-The package includes precomputed structures and associated data, which can be extended further for the prediction of relevant properties:
+This physics-based model includes parameterized bond associated values related to coordination numbers, which can be extended further for the prediction of relevant properties:
 
 * The data can be accessed programmatically
 * Data can be extracted for analysis
@@ -307,11 +308,11 @@ The package includes precomputed structures and associated data, which can be ex
 
 ## Output
 
-Depending on the function used, the package can generate:
+Depending on the function used as mentioned above, this can generate:
 
 * Atomic structure files (e.g., `.xyz`)
 * Wulff shape visualizations
-* Energy-related data for further analysis
+* Energy-related information for the analysis of material stability
 
 ---
 
