@@ -61,11 +61,12 @@ def init_csv(metal):
                 "volume",
                 "edge_length",
                 "num_corners",
-                "total_energy",
+                "total_surface_energy",
                 "avg_surface_energy"
             ])
 
     return csv_file
+
 
 def generate_wulff_shape(
     metal: str,
@@ -147,18 +148,18 @@ def generate_wulff_shape(
 
     num_corners = len(hull.vertices)
 
-    total_energy = 0.0
+    total_surface_energy = 0.0
     total_area_weighted = 0.0
 
     for hkl, fraction in particle.facet_fractions.items():
         gamma = surface_energies.get(hkl, 0.0)
         facet_area = fraction * total_surface_area
 
-        total_energy += gamma * facet_area
+        total_surface_energy += gamma * facet_area
         total_area_weighted += facet_area
 
     avg_surface_energy = (
-        total_energy / total_area_weighted
+        total_surface_energy / total_area_weighted
         if total_area_weighted > 0 else 0.0
     )
 
@@ -167,7 +168,7 @@ def generate_wulff_shape(
     print(f"Volume: {volume:.4f} Å³")
     print(f"Edge Length: {total_edge_length:.4f} Å")
     print(f"Corners: {num_corners}")
-    print(f"Total Energy: {total_energy:.6f} eV")
+    print(f"Total Surface Energy: {total_surface_energy:.6f} eV")
     print(f"Avg Surface Energy: {avg_surface_energy:.6f} eV/Å²")
     print("-------------------\n")
 
@@ -180,7 +181,7 @@ def generate_wulff_shape(
             volume,
             total_edge_length,
             num_corners,
-            total_energy,
+            total_surface_energy,
             avg_surface_energy
         ])
 
