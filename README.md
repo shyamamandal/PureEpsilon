@@ -333,5 +333,5 @@ Depending on the function used, the package can generate:
 
 ## Citation
 
-If you use this package, please cite:
+If you use this, please cite:
 Shyama Charan Mandal, Frank Abild-Pedersen, A Physics Informed Model for the Prediction of Surface Energies and the Shape of Metal Particles, iScience 2026, 29, 114430. (Link: 10.1016/j.isci.2025.114430)
