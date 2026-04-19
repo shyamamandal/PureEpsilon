@@ -9,7 +9,6 @@ from ase.build import bulk
 from ase import Atoms
 from ase.visualize import view
 
-# List of metals and their lattice constants
 metal_list = [
     "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zr", "Nb", "Mo", "Tc", "Ru",
     "Rh", "Pd", "Ag", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au"
@@ -24,12 +23,10 @@ lattice_constant = {
 
 default = 4.00
 
-# ---- Path helper ----
 def get_data_path(*paths):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     return os.path.join(base_dir, *paths)
 
-# ---- Read surface energies ----
 def read_surface_energies(filename):
     surface_energies = {}
 
@@ -53,11 +50,6 @@ def read_surface_energies(filename):
 
     return surface_energies
 
-
-# ============================================================
-# -------------------- MAIN FUNCTION --------------------------
-# ============================================================
-
 def generate_wulff_shape_range(
     metal,
     start_natoms,
@@ -72,7 +64,6 @@ def generate_wulff_shape_range(
     if metal not in metal_list:
         raise ValueError(f"{metal} not supported.")
 
-    # ---- File selection ----
     predicted_file = get_data_path(
         "Necessary_files",
         "Surface_energy_predicted_all_surfaces",
@@ -95,7 +86,6 @@ def generate_wulff_shape_range(
 
     surface_energies = read_surface_energies(filename)
 
-    # ---- CSV SETUP ----
     csv_file = f"{metal}_analysis.csv"
     with open(csv_file, "w", newline="") as f:
         writer = csv.writer(f)
@@ -110,12 +100,10 @@ def generate_wulff_shape_range(
             "avg_surface_energy"
         ])
 
-    # ---- Track unique atom counts ----
     generated_sizes = set()
 
     last_atoms = None
 
-    # ---- Loop over natoms ----
     for natoms in range(start_natoms, end_natoms + 1, step):
 
         print(f"Processing target natoms = {natoms}")
@@ -133,22 +121,16 @@ def generate_wulff_shape_range(
 
         actual_atoms = len(atoms)
 
-        # ---- Skip duplicates ----
         if actual_atoms in generated_sizes:
             print(f"Skipping (duplicate size): {actual_atoms}")
             continue
 
         generated_sizes.add(actual_atoms)
 
-        # ---- Save structure ----
         final_xyz = f"{metal}_wulff_{actual_atoms}.xyz"
         write(final_xyz, atoms)
 
         print(f"Saved: {final_xyz} (target={natoms}, actual={actual_atoms})")
-
-        # ============================================================
-        # GEOMETRY + ENERGY ANALYSIS
-        # ============================================================
 
         positions = atoms.get_positions()
         hull = ConvexHull(positions)
@@ -185,7 +167,6 @@ def generate_wulff_shape_range(
             if total_area_weighted > 0 else 0.0
         )
 
-        # ---- Print ----
         print("---- Analysis ----")
         print(f"Total Surface Area: {total_surface_area:.4f} Å^2")
         print(f"Volume: {volume:.4f} Å^3")
@@ -195,7 +176,6 @@ def generate_wulff_shape_range(
         print(f"Average Surface Energy: {avg_surface_energy:.6f} eV/Å^2")
         print("-------------------\n")
 
-        # ---- CSV ----
         with open(csv_file, "a", newline="") as f:
             writer = csv.writer(f)
             writer.writerow([
