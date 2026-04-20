@@ -274,13 +274,13 @@ PureEpsilon.generate_wulff_shape("Au", natoms=1500) # Consider calculated surfac
 PureEpsilon.generate_wulff_shape("Pd", natoms=2500, source="predicted") # Consider predicted surface energies upto 544 facet hence more robust
 ```
 
-To get a range of Wulff shape using calculated or predicted use the following setup.
+To get a range of Wulff shape using calculated or predicted use the following setup. This will generate the structure files with relevant Wulff shape and there will be csv file with all the analyzed data such as total urface energy, average surface energy, volume, number of corners and edge length. These will be available at {metal}_analysis.csv file.
 
 ```python
 import PureEpsilon
 
 PureEpsilon.generate_wulff_shape_range("Pt", 10, 100) # Uses calculated (DFT-based) surface energies by default
-PureEpsilon.generate_wulff_shape_range("Pd", 10, 200, source="predicted") # Uses ML-predicted surface energies
+PureEpsilon.generate_wulff_shape_range("Pd", 10, 200, source="predicted") # Uses developed-predicted surface energies
 ```
 
 ---
