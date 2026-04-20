@@ -277,8 +277,9 @@ PureEpsilon.generate_wulff_shape("Pd", natoms=2500, source="predicted") # Consid
 To get a range of Wulff shape using calculated or predicted use the following setup.
 
 ```python
-PureEpsilon.generate_wulff_shape_range("Pt", 10, 100) # Uses calculated (DFT-based) surface energies by default
+import PureEpsilon
 
+PureEpsilon.generate_wulff_shape_range("Pt", 10, 100) # Uses calculated (DFT-based) surface energies by default
 PureEpsilon.generate_wulff_shape_range("Pd", 10, 200, source="predicted") # Uses ML-predicted surface energies
 ```
 
