@@ -1,32 +1,34 @@
 import matplotlib.pyplot as plt
 
 
+def set_publication_style():
+    plt.rcParams.update({
+        "font.size": 11,
+        "axes.labelsize": 12,
+        "axes.titlesize": 13,
+        "xtick.direction": "in",
+        "ytick.direction": "in",
+        "lines.linewidth": 1.5,
+        "figure.dpi": 300,
+        "savefig.dpi": 600,
+    })
+
+
 def scatter_epsilon(data, metal=None, save_path=None, **kwargs):
-    """
-    Scatter plot of surface coordination vs epsilon.
 
-    Parameters
-    ----------
-    data : dict
-        {surface_label: epsilon_value}
-    metal : str, optional
-        Metal name for title
-    save_path : str, optional
-        If given, saves figure instead of showing
-    **kwargs :
-        Future extensions (ignored for now, keeps API flexible)
-    """
+    if data is None or len(data) == 0:
+        raise ValueError("Empty dataset provided")
 
-    # Extract data
+    set_publication_style()
+
     labels = list(data.keys())
     values = list(data.values())
 
-    # Convert categorical labels to positions (safe plotting)
     x = range(len(labels))
 
-    plt.figure()
+    plt.figure(figsize=(6, 4))
 
-    plt.scatter(x, values)
+    plt.scatter(x, values, s=50, edgecolor="black", linewidth=0.5)
 
     plt.xlabel("Surface Coordination")
     plt.ylabel("Epsilon (eV)")
@@ -34,13 +36,18 @@ def scatter_epsilon(data, metal=None, save_path=None, **kwargs):
     if metal:
         plt.title(f"{metal}: Surface vs Epsilon")
 
-    plt.xticks(x, labels, rotation=45)
+    plt.xticks(x, labels, rotation=45, ha="right")
+
     plt.tight_layout()
 
-    # Save or show
     if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches="tight")
-    else:
+        plt.savefig(save_path, bbox_inches="tight")
+
+    fig = plt.gcf()
+
+    if not save_path:
         plt.show()
 
     plt.close()
+
+    return fig
