@@ -1,12 +1,41 @@
 import numpy as np
-from .data_loaders import SurfaceEnergyLoader, AbsoluteSEErrorLoader, AbsoluteSENormalizedErrorLoader, EpsilonDataLoader, PredictedSurfaceEnergyLoader, SurfaceEnergyPredictedAllSurfacesLoader, TotalEnergyLoader, PredictedTotalEnergyLoader, TotalEnergyPredictedAllSurfacesLoader, BoundMAELoader
+
+from .data_loaders import (
+    SurfaceEnergyLoader,
+    AbsoluteSEErrorLoader,
+    AbsoluteSENormalizedErrorLoader,
+    EpsilonDataLoader,
+    PredictedSurfaceEnergyLoader,
+    SurfaceEnergyPredictedAllSurfacesLoader,
+    TotalEnergyLoader,
+    PredictedTotalEnergyLoader,
+    TotalEnergyPredictedAllSurfacesLoader,
+    BoundMAELoader
+)
+
 from .wulff import generate_wulff_shape
 from .wulff_range import generate_wulff_shape_range
 
-__all__ = ["generate_wulff_shape"]
+# Keep existing API export (IMPORTANT)
 from .api import plot
 
+# FIX: proper relative import (prevents package breakage in some installs)
+from .poscar_visualizer import POSCARManager
 
+
+# -------------------------------------------------
+# Public API definition (KEEP EVERYTHING SAFE)
+# -------------------------------------------------
+__all__ = [
+    "generate_wulff_shape",
+    "generate_wulff_shape_range",
+    "plot"
+]
+
+
+# -------------------------------------------------
+# Loader instances (UNCHANGED - safe but internal)
+# -------------------------------------------------
 _surface_loader = SurfaceEnergyLoader()
 _abs_error_loader = AbsoluteSEErrorLoader()
 _norm_abs_error_loader = AbsoluteSENormalizedErrorLoader()
@@ -18,6 +47,10 @@ _predicted_total_energy_loader = PredictedTotalEnergyLoader()
 _total_energy_predicted_all_loader = TotalEnergyPredictedAllSurfacesLoader()
 _bounds_loader = BoundMAELoader()
 
+
+# -------------------------------------------------
+# Surface energy functions
+# -------------------------------------------------
 def load_surface_energy(metal):
     return _surface_loader.load(metal)
 
@@ -33,6 +66,10 @@ def show_surface_energy(metal):
     for s, e in zip(hkl, energy):
         print(f"{s:<10} {e:>25.6f}")
 
+
+# -------------------------------------------------
+# Absolute SE error
+# -------------------------------------------------
 def load_absolute_SE_error(metal):
     return _abs_error_loader.load(metal)
 
@@ -48,6 +85,10 @@ def show_absolute_SE_error(metal):
     for s, e in zip(hkl, error):
         print(f"{s:<10} {e:>35.6f}")
 
+
+# -------------------------------------------------
+# Normalized SE error
+# -------------------------------------------------
 def load_normalized_absolute_SE_error(metal):
     return _norm_abs_error_loader.load(metal)
 
@@ -63,6 +104,10 @@ def show_normalized_absolute_SE_error(metal):
     for s, e in zip(hkl, error):
         print(f"{s:<10} {e:>35.6f}")
 
+
+# -------------------------------------------------
+# Epsilon
+# -------------------------------------------------
 def load_epsilon(metal):
     return _epsilon_loader.load(metal)
 
@@ -78,6 +123,10 @@ def show_epsilon(metal):
     for s, e in zip(hkl, epsilon):
         print(f"{s:<10} {e:>20.6f}")
 
+
+# -------------------------------------------------
+# Predicted surface energy
+# -------------------------------------------------
 def load_predicted_surface_energy(metal):
     return _predicted_surface_loader.load(metal)
 
@@ -93,6 +142,10 @@ def show_predicted_surface_energy(metal):
     for s, e in zip(hkl, energy):
         print(f"{s:<10} {e:>30.6f}")
 
+
+# -------------------------------------------------
+# Surface energy predicted all surfaces
+# -------------------------------------------------
 def load_surface_energy_predicted_all_surfaces(metal):
     return _surface_predicted_all_loader.load(metal)
 
@@ -108,6 +161,10 @@ def show_surface_energy_predicted_all_surfaces(metal):
     for s, e in zip(hkl, energy):
         print(f"{s:<10} {e:>35.6f}")
 
+
+# -------------------------------------------------
+# Total energy
+# -------------------------------------------------
 def load_total_energy(metal):
     return _total_energy_loader.load(metal)
 
@@ -123,6 +180,10 @@ def show_total_energy(metal):
     for s, e in zip(hkl, energy):
         print(f"{s:<10} {e:>20.6f}")
 
+
+# -------------------------------------------------
+# Predicted total energy
+# -------------------------------------------------
 def load_predicted_total_energy(metal):
     return _predicted_total_energy_loader.load(metal)
 
@@ -138,6 +199,10 @@ def show_predicted_total_energy(metal):
     for s, e in zip(hkl, energy):
         print(f"{s:<10} {e:>30.6f}")
 
+
+# -------------------------------------------------
+# Total energy predicted all surfaces
+# -------------------------------------------------
 def load_total_energy_predicted_all_surfaces(metal):
     return _total_energy_predicted_all_loader.load(metal)
 
@@ -153,6 +218,10 @@ def show_total_energy_predicted_all_surfaces(metal):
     for s, e in zip(hkl, energy):
         print(f"{s:<10} {e:>35.6f}")
 
+
+# -------------------------------------------------
+# Bounds / MAE
+# -------------------------------------------------
 def load_bounds(metal):
     return _bounds_loader.load(metal)
 
@@ -179,7 +248,10 @@ def show_min_mae(metal):
     print(f"Upper Bound: {best['upper_bound']}")
     print(f"Minimum MAE: {best['mae']:.6f}")
 
-from PureEpsilon.poscar_visualizer import POSCARManager
+
+# -------------------------------------------------
+# POSCAR utilities
+# -------------------------------------------------
 _poscar_mgr = POSCARManager(subfolder="POSCAR_files")
 
 def available_metals_poscar(subfolder="POSCAR_files"):
