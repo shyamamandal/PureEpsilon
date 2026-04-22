@@ -1,5 +1,5 @@
 from .visualization.epsilon_plot import scatter_epsilon
-from .data_loader import EpsilonDataLoader
+from .data_loaders import EpsilonDataLoader
 
 
 def plot(plot_type, metal, save_path=None, **kwargs):
