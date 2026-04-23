@@ -283,11 +283,16 @@ PureEpsilon.generate_wulff_shape_range("Pt", 10, 100) # Uses calculated (DFT-bas
 PureEpsilon.generate_wulff_shape_range("Pd", 10, 200, source="predicted") # Uses developed-predicted surface energies
 ```
 
+---
+
+## Visualizations
+
+The parameterized epsilon values of the physics-based model can be visualized for each metals separately as follows.
+
 ```python
 import PureEpsilon
 
-PureEpsilon.show_epsilon("Ti")
-PureEpsilon.plot("epsilon", "Ti")
+PureEpsilon.plot("epsilon", "Rh") # Change metal based on the requirements
 ```
 
 ---
