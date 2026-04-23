@@ -283,6 +283,13 @@ PureEpsilon.generate_wulff_shape_range("Pt", 10, 100) # Uses calculated (DFT-bas
 PureEpsilon.generate_wulff_shape_range("Pd", 10, 200, source="predicted") # Uses developed-predicted surface energies
 ```
 
+```python
+import PureEpsilon
+
+PureEpsilon.show_epsilon("Ti")
+PureEpsilon.plot("epsilon", "Ti")
+```
+
 ---
 
 ## Features
