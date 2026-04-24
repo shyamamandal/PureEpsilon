@@ -33,7 +33,16 @@ def scatter_epsilon_multi(data_dict, save_path=None):
 
     set_publication_style()
 
-    # Assume all metals share same labels
+    # 24 distinct colors
+    colors = [
+        "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728",
+        "#9467bd", "#8c564b", "#e377c2", "#7f7f7f",
+        "#bcbd22", "#17becf", "#393b79", "#637939",
+        "#8c6d31", "#843c39", "#7b4173", "#3182bd",
+        "#e6550d", "#31a354", "#756bb1", "#636363",
+        "#fdae6b", "#a1d99b", "#9e9ac8", "#c7e9c0"
+    ]
+
     base_labels = list(next(iter(data_dict.values())).keys())
 
     labels = [
@@ -45,15 +54,18 @@ def scatter_epsilon_multi(data_dict, save_path=None):
 
     fig, ax = plt.subplots(figsize=(6, 4))
 
-    for metal, data in data_dict.items():
-        # SAFER ordering (important)
+    metals = list(data_dict.keys())
+
+    for i, (metal, data) in enumerate(data_dict.items()):
+
         values = [data[lbl] for lbl in base_labels]
 
         ax.scatter(
             x,
             values,
             s=80,
-            edgecolor="red",   # same style as your original
+            color=colors[i],
+            edgecolor="black",
             linewidth=0.7,
             zorder=3,
             label=metal
@@ -86,7 +98,7 @@ def scatter_epsilon_multi(data_dict, save_path=None):
     ax.minorticks_off()
 
     # =========================
-    # Adaptive legend (up to 24 metals)
+    # Adaptive legend (ONLY column spacing changed)
     # =========================
     n_metals = len(data_dict)
 
@@ -94,21 +106,24 @@ def scatter_epsilon_multi(data_dict, save_path=None):
         ax.legend(
             loc="center left",
             bbox_to_anchor=(0.97, 0.5),
-            frameon=False
+            frameon=False,
+            columnspacing=0.15
         )
     elif n_metals <= 16:
         ax.legend(
             loc="center left",
             bbox_to_anchor=(0.97, 0.5),
             frameon=False,
-            ncol=2
+            ncol=2,
+            columnspacing=0.15
         )
-    else:  # up to 24 metals
+    else:
         ax.legend(
             loc="center left",
             bbox_to_anchor=(0.97, 0.5),
             frameon=False,
-            ncol=3
+            ncol=3,
+            columnspacing=0.15
         )
 
     plt.tight_layout()
