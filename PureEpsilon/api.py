@@ -5,13 +5,14 @@ from .data_loaders import EpsilonDataLoader
 
 def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
 
-    # -------------------------
-    # Single metal (UNCHANGED)
-    # -------------------------
+    # -------------------------------------------------
+    # SINGLE METAL EPSILON (UNCHANGED)
+    # -------------------------------------------------
     if plot_type == "epsilon":
         loader = EpsilonDataLoader()
         data = loader.load(metal)
 
+        # convert to dict format expected by plotting
         plot_data = dict(zip(data["hkl"], data["epsilon"]))
 
         return scatter_epsilon(
@@ -20,17 +21,22 @@ def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
             save_path=save_path
         )
 
-    # -------------------------
-    # Multi-metal (NEW)
-    # -------------------------
+    # -------------------------------------------------
+    # MULTI-METAL EPSILON (NEW + ALL METALS SUPPORT)
+    # -------------------------------------------------
     if plot_type == "epsilon_multi":
-
-        if metals is None or len(metals) == 0:
-            raise ValueError("Provide a list of metals for epsilon_multi plot")
 
         loader = EpsilonDataLoader()
 
+        # allow "all metals" shortcut
+        if metals == "all":
+            metals = loader.list_metals()
+
+        if metals is None or len(metals) == 0:
+            raise ValueError("Provide metals list or use metals='all'")
+
         data_dict = {}
+
         for m in metals:
             data = loader.load(m)
             plot_data = dict(zip(data["hkl"], data["epsilon"]))
@@ -41,7 +47,7 @@ def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
             save_path=save_path
         )
 
-    # -------------------------
-    # Unknown
-    # -------------------------
+    # -------------------------------------------------
+    # UNKNOWN PLOT TYPE
+    # -------------------------------------------------
     raise ValueError(f"Unknown plot type: {plot_type}")
