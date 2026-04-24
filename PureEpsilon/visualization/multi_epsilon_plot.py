@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 # =========================
@@ -58,9 +59,17 @@ def scatter_epsilon_multi(data_dict, save_path=None):
             label=metal
         )
 
-    # y-limits across all metals
+    # =========================
+    # FIXED: robust y-axis scaling
+    # =========================
     all_values = [v for d in data_dict.values() for v in d.values()]
-    ax.set_ylim(min(all_values) - 1, max(all_values) + 1)
+
+    y_min = np.min(all_values)
+    y_max = np.max(all_values)
+
+    padding = 0.08 * (y_max - y_min)
+
+    ax.set_ylim(y_min - padding, y_max + padding)
 
     ax.set_xlabel("Coordination number")
     ax.set_ylabel("Energy [n, Z] (eV)")
@@ -72,7 +81,11 @@ def scatter_epsilon_multi(data_dict, save_path=None):
     ax.tick_params(axis='both', which='major', direction='out', length=5)
     ax.minorticks_off()
 
-    ax.legend()
+    ax.legend(
+        loc="center left",
+        bbox_to_anchor=(0.97, 0.5),
+        frameon=False
+            )
 
     plt.tight_layout()
     plt.subplots_adjust(bottom=0.18)
