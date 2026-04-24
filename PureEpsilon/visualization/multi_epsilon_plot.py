@@ -81,11 +81,28 @@ def scatter_epsilon_multi(data_dict, save_path=None):
     ax.tick_params(axis='both', which='major', direction='out', length=5)
     ax.minorticks_off()
 
-    ax.legend(
-        loc="center left",
-        bbox_to_anchor=(0.97, 0.5),
-        frameon=False
-            )
+    n_metals = len(data_dict)
+
+    if n_metals <= 8:
+        ax.legend(
+            loc="center left",
+            bbox_to_anchor=(1.02, 0.5),
+            frameon=False
+                )
+    elif n_metals <= 16:
+        ax.legend(
+            loc="center left",
+            bbox_to_anchor=(1.02, 0.5),
+            frameon=False,
+            ncol=2
+                )
+    else:  # up to 24 metals
+        ax.legend(
+            loc="center left",
+            bbox_to_anchor=(1.02, 0.5),
+            frameon=False,
+            ncol=3
+                )
 
     plt.tight_layout()
     plt.subplots_adjust(bottom=0.18)
