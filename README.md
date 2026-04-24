@@ -300,7 +300,7 @@ In the case of multiple epsilon visualization we can use the following setup for
 ```python
 import PureEpsilon
 
-PureEpsilon.plot("epsilon_multi", metals=["Pt", "Au", "Ni", "Ti", "V",]) # Change based on the metals
+PureEpsilon.plot("epsilon_multi", metals=["Pt", "Au", "Ni", "Ti", "V"]) # Change based on the metals
 
 PureEpsilon.plot("epsilon_multi", metals="all")
 ```
