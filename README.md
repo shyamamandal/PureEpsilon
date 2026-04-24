@@ -295,6 +295,17 @@ import PureEpsilon
 PureEpsilon.plot("epsilon", "Rh") # Change metal based on the requirements
 ```
 
+In the case of multiple epsilon visualization we can use the following setup for selected ones and all together. I suggest consider metals selectively for the betterer comparison. The selected metals can be extended or reduced also.
+
+```python
+import PureEpsilon
+
+PureEpsilon.plot("epsilon_multi", metals=["Pt", "Au", "Ni", "Ti", "V",]) # Change based on the metals
+
+PureEpsilon.plot("epsilon_multi", metals="all")
+```
+
+
 ---
 
 ## Features
