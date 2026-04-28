@@ -56,7 +56,7 @@ class EnergyVisualizer:
         return np.mean(np.abs(all_true - all_pred))
 
     # =========================
-    # Parity Plot (Final Publication Version)
+    # Parity Plot (Final Version)
     # =========================
     def plot_parity(self, save_path=None):
 
@@ -84,7 +84,8 @@ class EnergyVisualizer:
             "figure.dpi": 300
         })
 
-        fig, ax = plt.subplots(figsize=(6.8, 5))
+        # ✔ 4.5 × 4.5 figure
+        fig, ax = plt.subplots(figsize=(4.5, 4.5))
 
         all_true, all_pred = [], []
 
@@ -169,35 +170,38 @@ class EnergyVisualizer:
         )
 
         # -------------------------
-        # Adaptive legend
+        # Adaptive legend (tight + no title)
         # -------------------------
         n_metals = len(self.metals)
 
         if n_metals <= 8:
             ax.legend(
                 loc="center left",
-                bbox_to_anchor=(0.97, 0.5),
+                bbox_to_anchor=(0.98, 0.5),
                 frameon=False,
-                columnspacing=0.15,
-                title="Metal"
+                columnspacing=0.8,
+                handletextpad=0.4,
+                borderaxespad=0.2
             )
         elif n_metals <= 16:
             ax.legend(
                 loc="center left",
-                bbox_to_anchor=(0.97, 0.5),
+                bbox_to_anchor=(0.98, 0.5),
                 frameon=False,
                 ncol=2,
-                columnspacing=0.15,
-                title="Metal"
+                columnspacing=0.8,
+                handletextpad=0.4,
+                borderaxespad=0.2
             )
         else:
             ax.legend(
                 loc="center left",
-                bbox_to_anchor=(0.97, 0.5),
+                bbox_to_anchor=(0.98, 0.5),
                 frameon=False,
                 ncol=3,
-                columnspacing=0.15,
-                title="Metal"
+                columnspacing=0.8,
+                handletextpad=0.4,
+                borderaxespad=0.2
             )
 
         # -------------------------
