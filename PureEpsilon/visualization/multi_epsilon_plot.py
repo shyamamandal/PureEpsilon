@@ -107,6 +107,7 @@ def scatter_epsilon_multi(data_dict, save_path=None):
             loc="center left",
             bbox_to_anchor=(0.97, 0.5),
             frameon=False,
+            handletextpad ≈ 0.4
             columnspacing=0.15
         )
     elif n_metals <= 16:
@@ -114,6 +115,7 @@ def scatter_epsilon_multi(data_dict, save_path=None):
             loc="center left",
             bbox_to_anchor=(0.97, 0.5),
             frameon=False,
+            handletextpad ≈ 0.4
             ncol=2,
             columnspacing=0.15
         )
@@ -122,6 +124,7 @@ def scatter_epsilon_multi(data_dict, save_path=None):
             loc="center left",
             bbox_to_anchor=(0.97, 0.5),
             frameon=False,
+            handletextpad ≈ 0.4
             ncol=3,
             columnspacing=0.15
         )
