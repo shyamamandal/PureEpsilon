@@ -105,28 +105,28 @@ def scatter_epsilon_multi(data_dict, save_path=None):
     if n_metals <= 8:
         ax.legend(
             loc="center left",
-            bbox_to_anchor=(0.97, 0.5),
+            bbox_to_anchor=(0.96, 0.5),
             frameon=False,
-            handletextpad ≈ 0.4
-            columnspacing=0.15
+            handletextpad=0.4
+            columnspacing=0.10
         )
     elif n_metals <= 16:
         ax.legend(
             loc="center left",
-            bbox_to_anchor=(0.97, 0.5),
+            bbox_to_anchor=(0.96, 0.5),
             frameon=False,
-            handletextpad ≈ 0.4
+            handletextpad=0.4
             ncol=2,
-            columnspacing=0.15
+            columnspacing=0.10
         )
     else:
         ax.legend(
             loc="center left",
-            bbox_to_anchor=(0.97, 0.5),
+            bbox_to_anchor=(0.96, 0.5),
             frameon=False,
-            handletextpad ≈ 0.4
+            handletextpad=0.4
             ncol=3,
-            columnspacing=0.15
+            columnspacing=0.10
         )
 
     plt.tight_layout()
