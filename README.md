@@ -305,6 +305,17 @@ PureEpsilon.plot("epsilon_multi", metals=["Pt", "Au", "Ni", "Ti", "V"]) # Change
 PureEpsilon.plot("epsilon_multi", metals="all")
 ```
 
+The DFT calculated total energis and epsilon-scheme model predicted total energies can be visualized using the following setup.
+
+```python
+import PureEpsilon
+
+PureEpsilon.plot("energy_parity") # Gives parity plot with MAE of all metals available in the package
+
+PureEpsilon.plot("energy_parity", metals="Pt") # Gives parity plot of the desired metal with MAE
+
+PureEpsilon.plot("energy_parity", metals=["Pt", "Au", "Ni"]) # Gives parity plot of the desired metals with MAE
+```
 
 ---
 
