@@ -179,22 +179,22 @@ class EnergyVisualizer:
         if n_metals <= 8:
             ax.legend(
                 loc="center left",
-                bbox_to_anchor=(1.02, 0.5),
+                bbox_to_anchor=(0.96, 0.5),
                 frameon=False,
                 fontsize=10,
-                columnspacing=0.8,
-                handletextpad=0.4,
+                columnspacing=0.10,
+                handletextpad=0.15,
                 borderaxespad=0.2
             )
         elif n_metals <= 16:
             ax.legend(
                 loc="center left",
-                bbox_to_anchor=(1.02, 0.5),
+                bbox_to_anchor=(0.96, 0.5),
                 frameon=False,
                 ncol=2,
                 fontsize=9,
-                columnspacing=0.7,
-                handletextpad=0.4,
+                columnspacing=0.10,
+                handletextpad=0.15,
                 borderaxespad=0.2
             )
         else:
@@ -204,11 +204,11 @@ class EnergyVisualizer:
                 frameon=False,
                 ncol=3,
                 fontsize=8,
-                columnspacing=0.6,
-                handletextpad=0.3,
+                columnspacing=0.10,
+                handletextpad=0.15,
                 borderaxespad=0.2
             )
-
+        
         # -------------------------
         # Grid
         # -------------------------
