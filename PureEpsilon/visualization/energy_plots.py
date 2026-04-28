@@ -8,17 +8,43 @@ from PureEpsilon.data_loaders import (
 
 
 class EnergyVisualizer:
-    def __init__(self):
+    def __init__(self, metals=None):
         self.true_loader = TotalEnergyLoader()
         self.pred_loader = PredictedTotalEnergyLoader()
 
-        self.metals = sorted(
+        # All available metals
+        all_metals = sorted(
             set(self.true_loader.list_metals()) &
             set(self.pred_loader.list_metals())
         )
 
+        # -------------------------
+        # Handle user input
+        # -------------------------
+        if metals is None:
+            self.metals = all_metals
+
+        elif isinstance(metals, str):
+            if metals == "all":
+                self.metals = all_metals
+            else:
+                self.metals = [metals]
+
+        elif isinstance(metals, (list, tuple)):
+            self.metals = list(metals)
+
+        else:
+            raise TypeError("metals must be None, string, or list")
+
+        # -------------------------
+        # Validate metals
+        # -------------------------
+        invalid = set(self.metals) - set(all_metals)
+        if invalid:
+            raise ValueError(f"Invalid metals: {invalid}")
+
     # =========================
-    # Collect all data
+    # Collect data
     # =========================
     def _collect_all_data(self):
         all_true, all_pred = [], []
@@ -36,15 +62,14 @@ class EnergyVisualizer:
         return np.array(all_true), np.array(all_pred)
 
     # =========================
-    # Compute overall MAE
+    # Compute MAE
     # =========================
     def compute_mae(self):
         all_true, all_pred = self._collect_all_data()
-        mae = np.mean(np.abs(all_true - all_pred))
-        return mae
+        return np.mean(np.abs(all_true - all_pred))
 
     # =========================
-    # Parity Plot (FINAL)
+    # Parity Plot
     # =========================
     def plot_parity(self, save_path=None):
         all_true, all_pred = self._collect_all_data()
@@ -52,7 +77,9 @@ class EnergyVisualizer:
         # Compute MAE
         mae = np.mean(np.abs(all_true - all_pred))
 
-        # ===== Plot =====
+        # -------------------------
+        # Plot
+        # -------------------------
         plt.figure(figsize=(6, 6))
         plt.scatter(all_true, all_pred, alpha=0.7)
 
@@ -65,13 +92,13 @@ class EnergyVisualizer:
         plt.ylabel("Predicted Total Energy (eV)")
         plt.title("Parity Plot")
 
-        # ===== MAE inside box =====
+        # MAE inside box
         plt.text(
             0.05, 0.95,
             f"MAE = {mae:.3f} eV",
             transform=plt.gca().transAxes,
             verticalalignment="top",
-            bbox=dict(boxstyle="round", facecolor="white", alpha=0.8)
+            bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
         )
 
         plt.tight_layout()
