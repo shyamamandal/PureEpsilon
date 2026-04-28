@@ -46,17 +46,17 @@ def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
         )
 
     # -------------------------------------------------
-    # ENERGY PARITY PLOT (ONLY ONE YOU NEED)
+    # ENERGY PARITY PLOT (UPDATED ✅)
     # -------------------------------------------------
     if plot_type == "energy_parity":
-        viz = EnergyVisualizer()
+        viz = EnergyVisualizer(metals=metals)
         return viz.plot_parity(save_path=save_path)
 
     # -------------------------------------------------
-    # GET OVERALL MAE ONLY (NO PLOT)
+    # GET MAE (UPDATED ✅)
     # -------------------------------------------------
     if plot_type == "energy_mae":
-        viz = EnergyVisualizer()
+        viz = EnergyVisualizer(metals=metals)
         return viz.compute_mae()
 
     # -------------------------------------------------
