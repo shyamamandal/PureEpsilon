@@ -12,33 +12,20 @@ class EnergyVisualizer:
         self.true_loader = TotalEnergyLoader()
         self.pred_loader = PredictedTotalEnergyLoader()
 
-        # All available metals
         all_metals = sorted(
             set(self.true_loader.list_metals()) &
             set(self.pred_loader.list_metals())
         )
 
-        # -------------------------
-        # Handle user input
-        # -------------------------
         if metals is None:
             self.metals = all_metals
-
         elif isinstance(metals, str):
-            if metals == "all":
-                self.metals = all_metals
-            else:
-                self.metals = [metals]
-
+            self.metals = all_metals if metals == "all" else [metals]
         elif isinstance(metals, (list, tuple)):
             self.metals = list(metals)
-
         else:
             raise TypeError("metals must be None, string, or list")
 
-        # -------------------------
-        # Validate metals
-        # -------------------------
         invalid = set(self.metals) - set(all_metals)
         if invalid:
             raise ValueError(f"Invalid metals: {invalid}")
@@ -69,43 +56,98 @@ class EnergyVisualizer:
         return np.mean(np.abs(all_true - all_pred))
 
     # =========================
-    # Parity Plot
+    # Parity Plot (Improved)
     # =========================
     def plot_parity(self, save_path=None):
         all_true, all_pred = self._collect_all_data()
-
-        # Compute MAE
         mae = np.mean(np.abs(all_true - all_pred))
 
         # -------------------------
-        # Plot
+        # Global styling
         # -------------------------
-        plt.figure(figsize=(6, 6))
-        plt.scatter(all_true, all_pred, alpha=0.7)
+        plt.rcParams.update({
+            "font.family": "sans-serif",
+            "font.size": 14,
+            "axes.labelsize": 16,
+            "xtick.labelsize": 13,
+            "ytick.labelsize": 13,
+            "figure.dpi": 300
+        })
 
-        # Diagonal line
+        fig, ax = plt.subplots(figsize=(5.5, 5.5))
+
+        # -------------------------
+        # Scatter (better styling)
+        # -------------------------
+        ax.scatter(
+            all_true,
+            all_pred,
+            s=35,                    # marker size
+            alpha=0.7,
+            edgecolors="black",      # crisp edges
+            linewidths=0.4
+        )
+
+        # -------------------------
+        # Diagonal reference line
+        # -------------------------
         min_val = min(all_true.min(), all_pred.min())
         max_val = max(all_true.max(), all_pred.max())
-        plt.plot([min_val, max_val], [min_val, max_val], "--")
 
-        plt.xlabel("DFT Total Energy (eV)")
-        plt.ylabel("Predicted Total Energy (eV)")
-        plt.title("Parity Plot")
+        ax.plot(
+            [min_val, max_val],
+            [min_val, max_val],
+            linestyle="--",
+            linewidth=1.5
+        )
 
-        # MAE inside box
-        plt.text(
+        # -------------------------
+        # Labels
+        # -------------------------
+        ax.set_xlabel("DFT Total Energy (eV)")
+        ax.set_ylabel("Predicted Total Energy (eV)")
+
+        # -------------------------
+        # Clean axes
+        # -------------------------
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+
+        ax.spines["left"].set_linewidth(1.2)
+        ax.spines["bottom"].set_linewidth(1.2)
+
+        # Equal aspect for true parity
+        ax.set_aspect('equal', adjustable='box')
+
+        # -------------------------
+        # MAE box (refined)
+        # -------------------------
+        ax.text(
             0.05, 0.95,
             f"MAE = {mae:.3f} eV",
-            transform=plt.gca().transAxes,
+            transform=ax.transAxes,
             verticalalignment="top",
-            bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
+            fontsize=13,
+            bbox=dict(
+                boxstyle="round,pad=0.3",
+                facecolor="white",
+                edgecolor="black",
+                alpha=0.9
+            )
         )
+
+        # -------------------------
+        # Optional grid (subtle)
+        # -------------------------
+        ax.grid(True, linestyle="--", linewidth=0.5, alpha=0.5)
 
         plt.tight_layout()
 
-        # Save if requested
+        # -------------------------
+        # Save (high quality)
+        # -------------------------
         if save_path:
-            plt.savefig(save_path, dpi=300, bbox_inches="tight")
+            plt.savefig(save_path, dpi=600, bbox_inches="tight")
 
         plt.show()
 
