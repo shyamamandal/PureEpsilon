@@ -1,18 +1,18 @@
 from .visualization.epsilon_plot import scatter_epsilon
 from .visualization.multi_epsilon_plot import scatter_epsilon_multi
+from .visualization.energy_plots import EnergyVisualizer
 from .data_loaders import EpsilonDataLoader
 
 
 def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
 
     # -------------------------------------------------
-    # SINGLE METAL EPSILON (UNCHANGED)
+    # SINGLE METAL EPSILON
     # -------------------------------------------------
     if plot_type == "epsilon":
         loader = EpsilonDataLoader()
         data = loader.load(metal)
 
-        # convert to dict format expected by plotting
         plot_data = dict(zip(data["hkl"], data["epsilon"]))
 
         return scatter_epsilon(
@@ -22,13 +22,11 @@ def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
         )
 
     # -------------------------------------------------
-    # MULTI-METAL EPSILON (NEW + ALL METALS SUPPORT)
+    # MULTI-METAL EPSILON
     # -------------------------------------------------
     if plot_type == "epsilon_multi":
-
         loader = EpsilonDataLoader()
 
-        # allow "all metals" shortcut
         if metals == "all":
             metals = loader.list_metals()
 
@@ -48,6 +46,20 @@ def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
         )
 
     # -------------------------------------------------
-    # UNKNOWN PLOT TYPE
+    # ENERGY PARITY PLOT (ONLY ONE YOU NEED)
+    # -------------------------------------------------
+    if plot_type == "energy_parity":
+        viz = EnergyVisualizer()
+        return viz.plot_parity(save_path=save_path)
+
+    # -------------------------------------------------
+    # GET OVERALL MAE ONLY (NO PLOT)
+    # -------------------------------------------------
+    if plot_type == "energy_mae":
+        viz = EnergyVisualizer()
+        return viz.compute_mae()
+
+    # -------------------------------------------------
+    # UNKNOWN
     # -------------------------------------------------
     raise ValueError(f"Unknown plot type: {plot_type}")
