@@ -56,12 +56,12 @@ class EnergyVisualizer:
         return np.mean(np.abs(all_true - all_pred))
 
     # =========================
-    # Parity Plot (Final Version)
+    # Parity Plot (Scalable Version)
     # =========================
     def plot_parity(self, save_path=None):
 
         # -------------------------
-        # Color palette
+        # Color palette (24 metals)
         # -------------------------
         colors = [
             "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728",
@@ -71,6 +71,18 @@ class EnergyVisualizer:
             "#e6550d", "#31a354", "#756bb1", "#636363",
             "#fdae6b", "#a1d99b", "#9e9ac8", "#c7e9c0"
         ]
+
+        n_metals = len(self.metals)
+
+        # -------------------------
+        # Adaptive figure size (KEY FIX)
+        # -------------------------
+        if n_metals <= 8:
+            fig, ax = plt.subplots(figsize=(4.5, 4.5))
+        elif n_metals <= 16:
+            fig, ax = plt.subplots(figsize=(5.2, 4.8))
+        else:
+            fig, ax = plt.subplots(figsize=(6.2, 5.0))
 
         # -------------------------
         # Styling
@@ -83,9 +95,6 @@ class EnergyVisualizer:
             "ytick.labelsize": 10,
             "figure.dpi": 300
         })
-
-        # ✔ 4.5 × 4.5 figure
-        fig, ax = plt.subplots(figsize=(4.5, 4.5))
 
         all_true, all_pred = [], []
 
@@ -170,10 +179,8 @@ class EnergyVisualizer:
         )
 
         # -------------------------
-        # Adaptive legend (tight + no title)
+        # Adaptive legend (FIXED FOR 24 METALS)
         # -------------------------
-        n_metals = len(self.metals)
-
         if n_metals <= 8:
             ax.legend(
                 loc="center left",
@@ -181,27 +188,32 @@ class EnergyVisualizer:
                 frameon=False,
                 columnspacing=0.8,
                 handletextpad=0.4,
-                borderaxespad=0.2
+                borderaxespad=0.2,
+                fontsize=10
             )
+
         elif n_metals <= 16:
             ax.legend(
                 loc="center left",
-                bbox_to_anchor=(0.98, 0.5),
+                bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=2,
-                columnspacing=0.8,
+                columnspacing=0.7,
                 handletextpad=0.4,
-                borderaxespad=0.2
+                borderaxespad=0.2,
+                fontsize=9
             )
+
         else:
             ax.legend(
                 loc="center left",
-                bbox_to_anchor=(0.98, 0.5),
+                bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=3,
-                columnspacing=0.8,
-                handletextpad=0.4,
-                borderaxespad=0.2
+                columnspacing=0.6,
+                handletextpad=0.3,
+                borderaxespad=0.2,
+                fontsize=8
             )
 
         # -------------------------
