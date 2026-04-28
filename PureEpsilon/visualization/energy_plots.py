@@ -56,40 +56,73 @@ class EnergyVisualizer:
         return np.mean(np.abs(all_true - all_pred))
 
     # =========================
-    # Parity Plot (Improved)
+    # Parity Plot (Final Publication Version)
     # =========================
     def plot_parity(self, save_path=None):
-        all_true, all_pred = self._collect_all_data()
-        mae = np.mean(np.abs(all_true - all_pred))
 
         # -------------------------
-        # Global styling
+        # Color palette
+        # -------------------------
+        colors = [
+            "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728",
+            "#9467bd", "#8c564b", "#e377c2", "#7f7f7f",
+            "#bcbd22", "#17becf", "#393b79", "#637939",
+            "#8c6d31", "#843c39", "#7b4173", "#3182bd",
+            "#e6550d", "#31a354", "#756bb1", "#636363",
+            "#fdae6b", "#a1d99b", "#9e9ac8", "#c7e9c0"
+        ]
+
+        # -------------------------
+        # Styling
         # -------------------------
         plt.rcParams.update({
             "font.family": "sans-serif",
-            "font.size": 14,
-            "axes.labelsize": 16,
-            "xtick.labelsize": 13,
-            "ytick.labelsize": 13,
+            "font.size": 11,
+            "axes.labelsize": 12,
+            "xtick.labelsize": 10,
+            "ytick.labelsize": 10,
             "figure.dpi": 300
         })
 
-        fig, ax = plt.subplots(figsize=(5.5, 5.5))
+        fig, ax = plt.subplots(figsize=(6.8, 5))
+
+        all_true, all_pred = [], []
 
         # -------------------------
-        # Scatter (better styling)
+        # Plot per metal
         # -------------------------
-        ax.scatter(
-            all_true,
-            all_pred,
-            s=35,                    # marker size
-            alpha=0.7,
-            edgecolors="black",      # crisp edges
-            linewidths=0.4
-        )
+        for i, metal in enumerate(self.metals):
+            true_data = self.true_loader.load(metal)
+            pred_data = self.pred_loader.load(metal)
+
+            if true_data["hkl"] != pred_data["hkl"]:
+                raise ValueError(f"HKL mismatch for {metal}")
+
+            true_vals = np.array(true_data["total_energy"])
+            pred_vals = np.array(pred_data["predicted_total_energy"])
+
+            all_true.extend(true_vals)
+            all_pred.extend(pred_vals)
+
+            ax.scatter(
+                true_vals,
+                pred_vals,
+                s=50,
+                color=colors[i % len(colors)],
+                edgecolor="black",
+                linewidth=0.6,
+                alpha=0.8,
+                label=metal,
+                zorder=3
+            )
+
+        all_true = np.array(all_true)
+        all_pred = np.array(all_pred)
+
+        mae = np.mean(np.abs(all_true - all_pred))
 
         # -------------------------
-        # Diagonal reference line
+        # Diagonal line
         # -------------------------
         min_val = min(all_true.min(), all_pred.min())
         max_val = max(all_true.max(), all_pred.max())
@@ -98,7 +131,9 @@ class EnergyVisualizer:
             [min_val, max_val],
             [min_val, max_val],
             linestyle="--",
-            linewidth=1.5
+            linewidth=1.2,
+            color="black",
+            zorder=2
         )
 
         # -------------------------
@@ -108,26 +143,23 @@ class EnergyVisualizer:
         ax.set_ylabel("Predicted Total Energy (eV)")
 
         # -------------------------
-        # Clean axes
+        # Closed box
         # -------------------------
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
+        for spine in ax.spines.values():
+            spine.set_visible(True)
+            spine.set_linewidth(1.0)
 
-        ax.spines["left"].set_linewidth(1.2)
-        ax.spines["bottom"].set_linewidth(1.2)
-
-        # Equal aspect for true parity
         ax.set_aspect('equal', adjustable='box')
 
         # -------------------------
-        # MAE box (refined)
+        # MAE box
         # -------------------------
         ax.text(
             0.05, 0.95,
             f"MAE = {mae:.3f} eV",
             transform=ax.transAxes,
             verticalalignment="top",
-            fontsize=13,
+            fontsize=11,
             bbox=dict(
                 boxstyle="round,pad=0.3",
                 facecolor="white",
@@ -137,18 +169,56 @@ class EnergyVisualizer:
         )
 
         # -------------------------
-        # Optional grid (subtle)
+        # Adaptive legend
         # -------------------------
-        ax.grid(True, linestyle="--", linewidth=0.5, alpha=0.5)
+        n_metals = len(self.metals)
+
+        if n_metals <= 8:
+            ax.legend(
+                loc="center left",
+                bbox_to_anchor=(0.97, 0.5),
+                frameon=False,
+                columnspacing=0.15,
+                title="Metal"
+            )
+        elif n_metals <= 16:
+            ax.legend(
+                loc="center left",
+                bbox_to_anchor=(0.97, 0.5),
+                frameon=False,
+                ncol=2,
+                columnspacing=0.15,
+                title="Metal"
+            )
+        else:
+            ax.legend(
+                loc="center left",
+                bbox_to_anchor=(0.97, 0.5),
+                frameon=False,
+                ncol=3,
+                columnspacing=0.15,
+                title="Metal"
+            )
+
+        # -------------------------
+        # Grid
+        # -------------------------
+        ax.grid(True, linestyle="--", linewidth=0.4, alpha=0.5)
 
         plt.tight_layout()
 
-        # -------------------------
-        # Save (high quality)
-        # -------------------------
         if save_path:
             plt.savefig(save_path, dpi=600, bbox_inches="tight")
 
         plt.show()
 
         return mae
+
+
+# =========================
+# Example usage
+# =========================
+if __name__ == "__main__":
+    viz = EnergyVisualizer(metals="all")
+    mae = viz.plot_parity("parity_all_metals.pdf")
+    print(f"MAE (all metals): {mae:.4f} eV")
