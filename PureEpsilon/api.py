@@ -2,7 +2,7 @@ from .visualization.epsilon_plot import scatter_epsilon
 from .visualization.multi_epsilon_plot import scatter_epsilon_multi
 from .visualization.energy_plots import EnergyVisualizer
 from .data_loaders import EpsilonDataLoader
-
+from .visualization.surface_energy_plots import SurfaceEnergyVisualizer
 
 def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
 
@@ -63,3 +63,25 @@ def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
     # UNKNOWN
     # -------------------------------------------------
     raise ValueError(f"Unknown plot type: {plot_type}")
+    
+
+    # -------------------------------------------------
+    # SURFACE ENERGY PARITY (NEW ✅)
+    # -------------------------------------------------
+    if plot_type == "surface_energy_parity":
+        if metals is None and metal is not None:
+            metals = [metal]
+    
+        viz = SurfaceEnergyVisualizer(metals=metals)
+        return viz.plot_parity(save_path=save_path)
+    
+    
+    # -------------------------------------------------
+    # SURFACE ENERGY MAE (NEW ✅)
+    # -------------------------------------------------
+    if plot_type == "surface_energy_mae":
+        if metals is None and metal is not None:
+            metals = [metal]
+    
+        viz = SurfaceEnergyVisualizer(metals=metals)
+        return viz.compute_mae()
