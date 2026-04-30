@@ -191,6 +191,6 @@ class SurfaceEnergyVisualizer:
 # Example usage
 # =========================
 if __name__ == "__main__":
-    viz = EnergyVisualizer(metals="all")
+    viz = SurfaceEnergyVisualizer(metals="all")
     mae = viz.plot_parity("parity_all_metals.pdf")
     print(f"MAE (all metals): {mae:.4f} eV")
