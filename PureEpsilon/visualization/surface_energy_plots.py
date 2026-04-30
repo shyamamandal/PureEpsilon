@@ -116,7 +116,7 @@ class SurfaceEnergyVisualizer:
 
 
         ax.set_xlabel("DFT Surface Energy (meV/Å²)")
-        ax.set_ylabel("Predicted Surface Energy (meV/Å²)")
+        ax.set_ylabel("Model Surface Energy (meV/Å²)")
 
         for spine in ax.spines.values():
             spine.set_visible(True)
