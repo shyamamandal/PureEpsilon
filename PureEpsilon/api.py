@@ -1,8 +1,9 @@
 from .visualization.epsilon_plot import scatter_epsilon
 from .visualization.multi_epsilon_plot import scatter_epsilon_multi
 from .visualization.energy_plots import EnergyVisualizer
-from .data_loaders import EpsilonDataLoader
 from .visualization.surface_energy_plots import SurfaceEnergyVisualizer
+from .data_loaders import EpsilonDataLoader
+
 
 def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
 
@@ -46,42 +47,40 @@ def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
         )
 
     # -------------------------------------------------
-    # ENERGY PARITY PLOT (UPDATED ✅)
+    # ENERGY PARITY
     # -------------------------------------------------
     if plot_type == "energy_parity":
         viz = EnergyVisualizer(metals=metals)
         return viz.plot_parity(save_path=save_path)
 
     # -------------------------------------------------
-    # GET MAE (UPDATED ✅)
+    # ENERGY MAE
     # -------------------------------------------------
     if plot_type == "energy_mae":
         viz = EnergyVisualizer(metals=metals)
         return viz.compute_mae()
 
     # -------------------------------------------------
-    # UNKNOWN
-    # -------------------------------------------------
-    raise ValueError(f"Unknown plot type: {plot_type}")
-    
-
-    # -------------------------------------------------
-    # SURFACE ENERGY PARITY (NEW ✅)
+    # SURFACE ENERGY PARITY
     # -------------------------------------------------
     if plot_type == "surface_energy_parity":
         if metals is None and metal is not None:
             metals = [metal]
-    
+
         viz = SurfaceEnergyVisualizer(metals=metals)
         return viz.plot_parity(save_path=save_path)
-    
-    
+
     # -------------------------------------------------
-    # SURFACE ENERGY MAE (NEW ✅)
+    # SURFACE ENERGY MAE
     # -------------------------------------------------
     if plot_type == "surface_energy_mae":
         if metals is None and metal is not None:
             metals = [metal]
-    
+
         viz = SurfaceEnergyVisualizer(metals=metals)
         return viz.compute_mae()
+
+    # -------------------------------------------------
+    # UNKNOWN (MUST BE LAST)
+    # -------------------------------------------------
+    raise ValueError(f"Unknown plot type: {plot_type}")
