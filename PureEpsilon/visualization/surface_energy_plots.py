@@ -40,8 +40,8 @@ class SurfaceEnergyVisualizer:
             if true_data["hkl"] != pred_data["hkl"]:
                 raise ValueError(f"HKL mismatch for {metal}")
 
-            all_true.extend(true_data["total_energy"])
-            all_pred.extend(pred_data["predicted_total_energy"])
+            all_true.extend(true_data["surface_energy"])
+            all_pred.extend(pred_data["predicted_surface_energy"])
 
         return np.array(all_true), np.array(all_pred)
 
@@ -115,8 +115,8 @@ class SurfaceEnergyVisualizer:
         )
 
 
-        ax.set_xlabel("DFT Surface Energy (meV/Å2)")
-        ax.set_ylabel("Predicted Surface Energy (meV/Å2)")
+        ax.set_xlabel("DFT Surface Energy (meV/Å²)")
+        ax.set_ylabel("Predicted Surface Energy (meV/Å²)")
 
         for spine in ax.spines.values():
             spine.set_visible(True)
@@ -127,7 +127,7 @@ class SurfaceEnergyVisualizer:
 
         ax.text(
             0.05, 0.95,
-            f"MAE = {mae:.3f} eV",
+            f"MAE = {mae:.3f} meV/Å²",
             transform=ax.transAxes,
             verticalalignment="top",
             fontsize=11,
