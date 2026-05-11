@@ -33,14 +33,41 @@ def scatter_epsilon_multi(data_dict, save_path=None):
 
     set_publication_style()
 
-    # 24 distinct colors
-    colors = [
+    # =========================
+    # Fixed metal-color mapping
+    # =========================
+    metal_colors = {
+        'Ti': "#1f77b4",
+        'V': "#ff7f0e",
+        'Cr': "#2ca02c",
+        'Mn': "#d62728",
+        'Fe': "#9467bd",
+        'Co': "#8c564b",
+        'Ni': "#e377c2",
+        'Cu': "#7f7f7f",
+        'Zr': "#bcbd22",
+        'Nb': "#17becf",
+        'Mo': "#393b79",
+        'Tc': "#637939",
+        'Ru': "#8c6d31",
+        'Rh': "#843c39",
+        'Pd': "#7b4173",
+        'Ag': "#3182bd",
+        'Hf': "#e6550d",
+        'Ta': "#31a354",
+        'W': "#756bb1",
+        'Re': "#636363",
+        'Os': "#fdae6b",
+        'Ir': "#a1d99b",
+        'Pt': "#9e9ac8",
+        'Au': "#c7e9c0"
+    }
+
+    # Fallback colors (used only if metal not in dictionary)
+    fallback_colors = [
         "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728",
         "#9467bd", "#8c564b", "#e377c2", "#7f7f7f",
-        "#bcbd22", "#17becf", "#393b79", "#637939",
-        "#8c6d31", "#843c39", "#7b4173", "#3182bd",
-        "#e6550d", "#31a354", "#756bb1", "#636363",
-        "#fdae6b", "#a1d99b", "#9e9ac8", "#c7e9c0"
+        "#bcbd22", "#17becf"
     ]
 
     base_labels = list(next(iter(data_dict.values())).keys())
@@ -64,7 +91,10 @@ def scatter_epsilon_multi(data_dict, save_path=None):
             x,
             values,
             s=80,
-            color=colors[i],
+            color=metal_colors.get(
+                metal,
+                fallback_colors[i % len(fallback_colors)]
+            ),
             edgecolor="black",
             linewidth=0.7,
             zorder=3,
@@ -98,7 +128,7 @@ def scatter_epsilon_multi(data_dict, save_path=None):
     ax.minorticks_off()
 
     # =========================
-    # Adaptive legend (ONLY column spacing changed)
+    # Adaptive legend
     # =========================
     n_metals = len(data_dict)
 
