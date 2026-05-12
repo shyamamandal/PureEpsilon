@@ -159,8 +159,8 @@ class EnergyVisualizer:
         # -------------------------
         # Labels
         # -------------------------
-        ax.set_xlabel("DFT Total Energy (eV)", fontsize=20)
-        ax.set_ylabel("Predicted Total Energy (eV)", fontsize=20)
+        ax.set_xlabel("DFT Calculated Energy (eV)", fontsize=20)
+        ax.set_ylabel("Model Predicted Energy (eV)", fontsize=20)
 
         # -------------------------
         # Square aspect (important for parity plots)
