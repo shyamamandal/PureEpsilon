@@ -61,7 +61,7 @@ class EnergyVisualizer:
     def plot_parity(self, save_path=None):
 
         # -------------------------
-        # Fixed metal-specific colors
+        # Metal colors (fixed)
         # -------------------------
         metal_colors = {
             'Ti': "#1f77b4",
@@ -91,28 +91,25 @@ class EnergyVisualizer:
         }
 
         # -------------------------
-        # Figure size
-        # -------------------------
-        fig, ax = plt.subplots(figsize=(8, 8))
-
-        # -------------------------
-        # Styling
+        # Styling (publication scale)
         # -------------------------
         plt.rcParams.update({
             "font.family": "sans-serif",
             "font.size": 18,
             "axes.labelsize": 20,
-            "xtick.labelsize": 15,
-            "ytick.labelsize": 15,
+            "xtick.labelsize": 18,
+            "ytick.labelsize": 18,
             "figure.dpi": 300
         })
+
+        fig, ax = plt.subplots(figsize=(8, 8))
 
         all_true, all_pred = [], []
 
         # -------------------------
-        # Plot per metal
+        # Scatter per metal
         # -------------------------
-        for i, metal in enumerate(self.metals):
+        for metal in self.metals:
 
             true_data = self.true_loader.load(metal)
             pred_data = self.pred_loader.load(metal)
@@ -129,8 +126,8 @@ class EnergyVisualizer:
             ax.scatter(
                 true_vals,
                 pred_vals,
-                s=80,
-                color=metal_colors.get(metal, "gray"),
+                s=100,
+                color=metal_colors[metal],
                 edgecolor="black",
                 linewidth=0.7,
                 alpha=0.85,
@@ -144,7 +141,7 @@ class EnergyVisualizer:
         mae = np.mean(np.abs(all_true - all_pred))
 
         # -------------------------
-        # Diagonal parity line
+        # Parity line
         # -------------------------
         min_val = min(all_true.min(), all_pred.min())
         max_val = max(all_true.max(), all_pred.max())
@@ -166,20 +163,17 @@ class EnergyVisualizer:
         ax.set_ylabel("Predicted Total Energy (eV)", fontsize=20)
 
         # -------------------------
-        # Square parity aspect
+        # Square aspect (important for parity plots)
         # -------------------------
         ax.set_aspect('equal', adjustable='box')
 
         # -------------------------
-        # Closed publication box
+        # Axes styling
         # -------------------------
         for spine in ax.spines.values():
             spine.set_visible(True)
             spine.set_linewidth(1.0)
 
-        # -------------------------
-        # Tick styling
-        # -------------------------
         ax.tick_params(
             direction="out",
             length=5,
@@ -187,7 +181,7 @@ class EnergyVisualizer:
         )
 
         # -------------------------
-        # MAE annotation box
+        # MAE box
         # -------------------------
         ax.text(
             0.05,
@@ -205,7 +199,7 @@ class EnergyVisualizer:
         )
 
         # -------------------------
-        # Adaptive legend
+        # Legend (adaptive)
         # -------------------------
         n_metals = len(self.metals)
 
@@ -214,54 +208,34 @@ class EnergyVisualizer:
                 loc="center left",
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
-                fontsize=14,
-                columnspacing=0.10,
-                handletextpad=0.15,
-                borderaxespad=0.2
+                fontsize=14
             )
-
         elif n_metals <= 16:
             ax.legend(
                 loc="center left",
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=2,
-                fontsize=13,
-                columnspacing=0.10,
-                handletextpad=0.15,
-                borderaxespad=0.2
+                fontsize=13
             )
-
         else:
             ax.legend(
                 loc="center left",
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=3,
-                fontsize=12,
-                columnspacing=0.10,
-                handletextpad=0.15,
-                borderaxespad=0.2
+                fontsize=12
             )
 
         # -------------------------
-        # Light publication grid
+        # Grid
         # -------------------------
-        ax.grid(
-            True,
-            linestyle="--",
-            linewidth=0.4,
-            alpha=0.5
-        )
+        ax.grid(True, linestyle="--", linewidth=0.4, alpha=0.5)
 
         plt.tight_layout()
 
         if save_path:
-            plt.savefig(
-                save_path,
-                dpi=600,
-                bbox_inches="tight"
-            )
+            plt.savefig(save_path, dpi=600, bbox_inches="tight")
 
         plt.show()
 
@@ -272,11 +246,6 @@ class EnergyVisualizer:
 # Example usage
 # =========================
 if __name__ == "__main__":
-
     viz = EnergyVisualizer(metals="all")
-
-    mae = viz.plot_parity(
-        "parity_all_metals.pdf"
-    )
-
+    mae = viz.plot_parity("parity_all_metals.pdf")
     print(f"MAE (all metals): {mae:.4f} eV")
