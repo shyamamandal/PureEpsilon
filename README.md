@@ -18,6 +18,8 @@ you can clone the repository and install the package:
 git clone https://github.com/shyamamandal/PureEpsilon.git
 cd PureEpsilon
 pip install .
+or
+pip install -e .
 ```
 
 Alternatively, install dependencies separately if needed:
