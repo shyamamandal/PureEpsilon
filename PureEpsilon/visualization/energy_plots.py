@@ -95,10 +95,10 @@ class EnergyVisualizer:
         # -------------------------
         plt.rcParams.update({
             "font.family": "sans-serif",
-            "font.size": 18,
-            "axes.labelsize": 20,
-            "xtick.labelsize": 18,
-            "ytick.labelsize": 18,
+            "font.size": 16,
+            "axes.labelsize": 18,
+            "xtick.labelsize": 15,
+            "ytick.labelsize": 15,
             "figure.dpi": 300
         })
 
@@ -159,8 +159,8 @@ class EnergyVisualizer:
         # -------------------------
         # Labels
         # -------------------------
-        ax.set_xlabel("DFT Calculated Energy (eV)", fontsize=20)
-        ax.set_ylabel("Model Predicted Energy (eV)", fontsize=20)
+        ax.set_xlabel("DFT Energy (eV)", fontsize=20)
+        ax.set_ylabel("Model Energy (eV)", fontsize=20)
 
         # -------------------------
         # Square aspect (important for parity plots)
