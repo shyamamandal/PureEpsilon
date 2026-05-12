@@ -95,14 +95,14 @@ class EnergyVisualizer:
         # -------------------------
         plt.rcParams.update({
             "font.family": "sans-serif",
-            "font.size": 12,
-            "axes.labelsize": 15,
-            "xtick.labelsize": 12,
-            "ytick.labelsize": 12,
+            "font.size": 10,
+            "axes.labelsize": 12,
+            "xtick.labelsize": 10,
+            "ytick.labelsize": 10,
             "figure.dpi": 300
         })
 
-        fig, ax = plt.subplots(figsize=(8, 8))
+        fig, ax = plt.subplots(figsize=(6, 6))
 
         all_true, all_pred = [], []
 
@@ -126,7 +126,7 @@ class EnergyVisualizer:
             ax.scatter(
                 true_vals,
                 pred_vals,
-                s=100,
+                s=80,
                 color=metal_colors[metal],
                 edgecolor="black",
                 linewidth=0.7,
@@ -159,8 +159,8 @@ class EnergyVisualizer:
         # -------------------------
         # Labels
         # -------------------------
-        ax.set_xlabel("DFT Calculated Energy (eV)", fontsize=16)
-        ax.set_ylabel("Model Predicted Energy (eV)", fontsize=16)
+        ax.set_xlabel("DFT Calculated Energy (eV)", fontsize=12)
+        ax.set_ylabel("Model Predicted Energy (eV)", fontsize=12)
 
         # -------------------------
         # Square aspect (important for parity plots)
@@ -189,7 +189,7 @@ class EnergyVisualizer:
             f"MAE = {mae:.3f} eV",
             transform=ax.transAxes,
             verticalalignment="top",
-            fontsize=16,
+            fontsize=9,
             bbox=dict(
                 boxstyle="round,pad=0.3",
                 facecolor="white",
@@ -208,7 +208,7 @@ class EnergyVisualizer:
                 loc="center left",
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
-                fontsize=14
+                fontsize=12
             )
         elif n_metals <= 16:
             ax.legend(
@@ -216,7 +216,7 @@ class EnergyVisualizer:
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=2,
-                fontsize=13
+                fontsize=11
             )
         else:
             ax.legend(
@@ -224,7 +224,7 @@ class EnergyVisualizer:
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=3,
-                fontsize=12
+                fontsize=10
             )
 
         # -------------------------
@@ -237,6 +237,7 @@ class EnergyVisualizer:
         if save_path:
             plt.savefig(save_path, dpi=600, bbox_inches="tight")
 
+        fig.subplots_adjust(bottom=0.15, left=0.15)
         plt.show()
 
         return mae
