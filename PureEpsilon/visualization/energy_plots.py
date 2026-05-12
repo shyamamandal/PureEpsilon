@@ -93,17 +93,17 @@ class EnergyVisualizer:
         # -------------------------
         # Figure size
         # -------------------------
-        fig, ax = plt.subplots(figsize=(6, 6))
+        fig, ax = plt.subplots(figsize=(8, 8))
 
         # -------------------------
         # Styling
         # -------------------------
         plt.rcParams.update({
             "font.family": "sans-serif",
-            "font.size": 11,
-            "axes.labelsize": 12,
-            "xtick.labelsize": 10,
-            "ytick.labelsize": 10,
+            "font.size": 18,
+            "axes.labelsize": 20,
+            "xtick.labelsize": 15,
+            "ytick.labelsize": 15,
             "figure.dpi": 300
         })
 
@@ -129,7 +129,7 @@ class EnergyVisualizer:
             ax.scatter(
                 true_vals,
                 pred_vals,
-                s=65,
+                s=80,
                 color=metal_colors.get(metal, "gray"),
                 edgecolor="black",
                 linewidth=0.7,
@@ -162,8 +162,8 @@ class EnergyVisualizer:
         # -------------------------
         # Labels
         # -------------------------
-        ax.set_xlabel("DFT Total Energy (eV)")
-        ax.set_ylabel("Predicted Total Energy (eV)")
+        ax.set_xlabel("DFT Total Energy (eV)", fontsize=20)
+        ax.set_ylabel("Predicted Total Energy (eV)", fontsize=20)
 
         # -------------------------
         # Square parity aspect
@@ -195,7 +195,7 @@ class EnergyVisualizer:
             f"MAE = {mae:.3f} eV",
             transform=ax.transAxes,
             verticalalignment="top",
-            fontsize=11,
+            fontsize=16,
             bbox=dict(
                 boxstyle="round,pad=0.3",
                 facecolor="white",
@@ -214,7 +214,7 @@ class EnergyVisualizer:
                 loc="center left",
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
-                fontsize=10,
+                fontsize=14,
                 columnspacing=0.10,
                 handletextpad=0.15,
                 borderaxespad=0.2
@@ -226,7 +226,7 @@ class EnergyVisualizer:
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=2,
-                fontsize=9,
+                fontsize=13,
                 columnspacing=0.10,
                 handletextpad=0.15,
                 borderaxespad=0.2
@@ -238,7 +238,7 @@ class EnergyVisualizer:
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=3,
-                fontsize=8,
+                fontsize=12,
                 columnspacing=0.10,
                 handletextpad=0.15,
                 borderaxespad=0.2
