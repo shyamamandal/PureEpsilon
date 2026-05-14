@@ -30,6 +30,9 @@ class SurfaceEnergyVisualizer:
         if invalid:
             raise ValueError(f"Invalid metals: {invalid}")
 
+    # =========================
+    # Collect data
+    # =========================
     def _collect_all_data(self):
         all_true, all_pred = [], []
 
@@ -45,34 +48,70 @@ class SurfaceEnergyVisualizer:
 
         return np.array(all_true), np.array(all_pred)
 
+    # =========================
+    # Compute MAE
+    # =========================
     def compute_mae(self):
         all_true, all_pred = self._collect_all_data()
         return np.mean(np.abs(all_true - all_pred))
 
+    # =========================
+    # Publication-Style Parity Plot
+    # =========================
     def plot_parity(self, save_path=None):
 
-        colors = [
-            "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728",
-            "#9467bd", "#8c564b", "#e377c2", "#7f7f7f",
-            "#bcbd22", "#17becf", "#393b79", "#637939",
-            "#8c6d31", "#843c39", "#7b4173", "#3182bd",
-            "#e6550d", "#31a354", "#756bb1", "#636363",
-            "#fdae6b", "#a1d99b", "#9e9ac8", "#c7e9c0"
-        ]
+        # -------------------------
+        # Metal colors (fixed)
+        # -------------------------
+        metal_colors = {
+            'Ti': "#1f77b4",
+            'V': "#ff7f0e",
+            'Cr': "#2ca02c",
+            'Mn': "#d62728",
+            'Fe': "#9467bd",
+            'Co': "#8c564b",
+            'Ni': "#e377c2",
+            'Cu': "#7f7f7f",
+            'Zr': "#bcbd22",
+            'Nb': "#17becf",
+            'Mo': "#393b79",
+            'Tc': "#637939",
+            'Ru': "#8c6d31",
+            'Rh': "#843c39",
+            'Pd': "#7b4173",
+            'Ag': "#3182bd",
+            'Hf': "#e6550d",
+            'Ta': "#31a354",
+            'W': "#756bb1",
+            'Re': "#636363",
+            'Os': "#fdae6b",
+            'Ir': "#a1d99b",
+            'Pt': "#9e9ac8",
+            'Au': "#c7e9c0"
+        }
 
-        fig, ax = plt.subplots(figsize=(4.5, 4.5))
+        # -------------------------
+        # Styling (same as energy plot)
+        # -------------------------
         plt.rcParams.update({
             "font.family": "sans-serif",
-            "font.size": 11,
+            "font.size": 10,
             "axes.labelsize": 12,
             "xtick.labelsize": 10,
             "ytick.labelsize": 10,
             "figure.dpi": 300
         })
 
+        # Same figure size
+        fig, ax = plt.subplots(figsize=(6, 6))
+
         all_true, all_pred = [], []
 
-        for i, metal in enumerate(self.metals):
+        # -------------------------
+        # Scatter per metal
+        # -------------------------
+        for metal in self.metals:
+
             true_data = self.true_loader.load(metal)
             pred_data = self.pred_loader.load(metal)
 
@@ -88,11 +127,11 @@ class SurfaceEnergyVisualizer:
             ax.scatter(
                 true_vals,
                 pred_vals,
-                s=50,
-                color=colors[i % len(colors)],
+                s=80,
+                color=metal_colors[metal],
                 edgecolor="black",
-                linewidth=0.6,
-                alpha=0.8,
+                linewidth=0.7,
+                alpha=0.85,
                 label=metal,
                 zorder=3
             )
@@ -102,6 +141,9 @@ class SurfaceEnergyVisualizer:
 
         mae = np.mean(np.abs(all_true - all_pred))
 
+        # -------------------------
+        # Parity line
+        # -------------------------
         min_val = min(all_true.min(), all_pred.min())
         max_val = max(all_true.max(), all_pred.max())
 
@@ -109,28 +151,46 @@ class SurfaceEnergyVisualizer:
             [min_val, max_val],
             [min_val, max_val],
             linestyle="--",
-            linewidth=1.2,
+            linewidth=1.0,
             color="black",
+            alpha=0.8,
             zorder=2
         )
 
+        # -------------------------
+        # Labels
+        # -------------------------
+        ax.set_xlabel("DFT Surface Energy (meV/Å²)", fontsize=12)
+        ax.set_ylabel("Model Surface Energy (meV/Å²)", fontsize=12)
 
-        ax.set_xlabel("DFT Surface Energy (meV/Å²)")
-        ax.set_ylabel("Model Surface Energy (meV/Å²)")
+        # -------------------------
+        # Square aspect
+        # -------------------------
+        ax.set_aspect('equal', adjustable='box')
 
+        # -------------------------
+        # Axes styling
+        # -------------------------
         for spine in ax.spines.values():
             spine.set_visible(True)
             spine.set_linewidth(1.0)
 
-        ax.set_aspect('equal', adjustable='box')
+        ax.tick_params(
+            direction="out",
+            length=5,
+            width=1
+        )
 
-
+        # -------------------------
+        # MAE box
+        # -------------------------
         ax.text(
-            0.05, 0.95,
+            0.05,
+            0.95,
             f"MAE = {mae:.3f} meV/Å²",
             transform=ax.transAxes,
             verticalalignment="top",
-            fontsize=11,
+            fontsize=9,
             bbox=dict(
                 boxstyle="round,pad=0.3",
                 facecolor="white",
@@ -139,29 +199,25 @@ class SurfaceEnergyVisualizer:
             )
         )
 
-
+        # -------------------------
+        # Legend (adaptive)
+        # -------------------------
         n_metals = len(self.metals)
 
         if n_metals <= 8:
             ax.legend(
                 loc="center left",
-                bbox_to_anchor=(0.96, 0.5),
+                bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
-                fontsize=10,
-                columnspacing=0.10,
-                handletextpad=0.15,
-                borderaxespad=0.2
+                fontsize=12
             )
         elif n_metals <= 16:
             ax.legend(
                 loc="center left",
-                bbox_to_anchor=(0.96, 0.5),
+                bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=2,
-                fontsize=9,
-                columnspacing=0.10,
-                handletextpad=0.15,
-                borderaxespad=0.2
+                fontsize=11
             )
         else:
             ax.legend(
@@ -169,18 +225,20 @@ class SurfaceEnergyVisualizer:
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=3,
-                fontsize=8,
-                columnspacing=0.10,
-                handletextpad=0.15,
-                borderaxespad=0.2
+                fontsize=10
             )
-        
+
+        # -------------------------
+        # Grid
+        # -------------------------
         ax.grid(True, linestyle="--", linewidth=0.4, alpha=0.5)
 
         plt.tight_layout()
 
         if save_path:
             plt.savefig(save_path, dpi=600, bbox_inches="tight")
+
+        fig.subplots_adjust(bottom=0.16, left=0.16)
 
         plt.show()
 
@@ -192,5 +250,5 @@ class SurfaceEnergyVisualizer:
 # =========================
 if __name__ == "__main__":
     viz = SurfaceEnergyVisualizer(metals="all")
-    mae = viz.plot_parity("parity_all_metals.pdf")
+    mae = viz.plot_parity("surface_energy_parity_all_metals.pdf")
     print(f"MAE (all metals): {mae:.4f} meV/Å²")
