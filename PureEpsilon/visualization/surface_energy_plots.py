@@ -91,7 +91,7 @@ class SurfaceEnergyVisualizer:
         }
 
         # -------------------------
-        # Styling (same as energy plot)
+        # Styling
         # -------------------------
         plt.rcParams.update({
             "font.family": "sans-serif",
@@ -102,7 +102,9 @@ class SurfaceEnergyVisualizer:
             "figure.dpi": 300
         })
 
-        # Same figure size
+        # -------------------------
+        # Figure
+        # -------------------------
         fig, ax = plt.subplots(figsize=(6, 6))
 
         all_true, all_pred = [], []
@@ -139,17 +141,33 @@ class SurfaceEnergyVisualizer:
         all_true = np.array(all_true)
         all_pred = np.array(all_pred)
 
+        # -------------------------
+        # MAE
+        # -------------------------
         mae = np.mean(np.abs(all_true - all_pred))
 
         # -------------------------
-        # Parity line
+        # Axis limits in multiples of 50
         # -------------------------
         min_val = min(all_true.min(), all_pred.min())
         max_val = max(all_true.max(), all_pred.max())
 
+        lower = 50 * np.floor(min_val / 50)
+        upper = 50 * np.ceil(max_val / 50)
+
+        ax.set_xlim(lower, upper)
+        ax.set_ylim(lower, upper)
+
+        # Tick spacing every 50
+        ax.set_xticks(np.arange(lower, upper + 1, 50))
+        ax.set_yticks(np.arange(lower, upper + 1, 50))
+
+        # -------------------------
+        # Parity line
+        # -------------------------
         ax.plot(
-            [min_val, max_val],
-            [min_val, max_val],
+            [lower, upper],
+            [lower, upper],
             linestyle="--",
             linewidth=1.0,
             color="black",
@@ -231,14 +249,26 @@ class SurfaceEnergyVisualizer:
         # -------------------------
         # Grid
         # -------------------------
-        ax.grid(True, linestyle="--", linewidth=0.4, alpha=0.5)
+        ax.grid(
+            True,
+            linestyle="--",
+            linewidth=0.4,
+            alpha=0.5
+        )
 
         plt.tight_layout()
 
         if save_path:
-            plt.savefig(save_path, dpi=600, bbox_inches="tight")
+            plt.savefig(
+                save_path,
+                dpi=600,
+                bbox_inches="tight"
+            )
 
-        fig.subplots_adjust(bottom=0.16, left=0.16)
+        fig.subplots_adjust(
+            bottom=0.16,
+            left=0.16
+        )
 
         plt.show()
 
@@ -249,6 +279,11 @@ class SurfaceEnergyVisualizer:
 # Example usage
 # =========================
 if __name__ == "__main__":
+
     viz = SurfaceEnergyVisualizer(metals="all")
-    mae = viz.plot_parity("surface_energy_parity_all_metals.pdf")
+
+    mae = viz.plot_parity(
+        "surface_energy_parity_all_metals.pdf"
+    )
+
     print(f"MAE (all metals): {mae:.4f} meV/Å²")
