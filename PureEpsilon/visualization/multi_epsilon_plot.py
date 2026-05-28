@@ -73,13 +73,13 @@ def scatter_epsilon_multi(data_dict, save_path=None):
     base_labels = list(next(iter(data_dict.values())).keys())
 
     labels = [
-        lbl.replace("12-subsurface", "12 sub").replace("12-bulk", "12 bulk")
+        lbl.replace("12-subsurface", "12 ss").replace("12-bulk", "12 b")
         for lbl in base_labels
     ]
 
     x = list(range(len(labels)))
 
-    fig, ax = plt.subplots(figsize=(6, 4))
+    fig, ax = plt.subplots(figsize=(4.5, 4))
 
     metals = list(data_dict.keys())
 
