@@ -82,7 +82,7 @@ class EpsilonDataLoader:
     def __init__(self):
         self.data_dir = files("PureEpsilon.Necessary_files.Epsilon_dat")
         self.surface_labels = [
-            "1-4", "5", "6", "7", "8", "9", "10", 11,
+            "1-4", "5", "6", "7", "8", "9", "10", "11",
             "12-subsurface", "12-bulk"
         ]
 
