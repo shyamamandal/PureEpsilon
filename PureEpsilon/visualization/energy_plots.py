@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator
 
 from PureEpsilon.data_loaders import (
     TotalEnergyLoader,
@@ -58,7 +59,7 @@ class EnergyVisualizer:
     # =========================
     # Publication-Style Parity Plot
     # =========================
-    def plot_parity(self, save_path=None):
+    def plot_parity(self, save_path=None, axis_limits=None):
 
         # -------------------------
         # Metal colors (fixed)
@@ -155,6 +156,23 @@ class EnergyVisualizer:
             alpha=0.8,
             zorder=2
         )
+
+        # -------------------------
+        # Axis limits + square grid  <-- ONLY CHANGES ARE HERE
+        # -------------------------
+        if axis_limits is not None:
+            min_val, max_val = axis_limits
+
+        ax.set_xlim(min_val, max_val)
+        ax.set_ylim(min_val, max_val)
+
+        span = max_val - min_val
+        tick_step = round(span / 5, -2)
+        if tick_step == 0:
+            tick_step = 100
+
+        ax.xaxis.set_major_locator(MultipleLocator(tick_step))
+        ax.yaxis.set_major_locator(MultipleLocator(tick_step))
 
         # -------------------------
         # Labels
