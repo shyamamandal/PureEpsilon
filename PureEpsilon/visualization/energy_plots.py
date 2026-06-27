@@ -147,6 +147,12 @@ class EnergyVisualizer:
         min_val = min(all_true.min(), all_pred.min())
         max_val = max(all_true.max(), all_pred.max())
 
+        # ---- ADD THIS ----
+        padding = 50
+        min_val -= padding
+        max_val += padding
+        # ------------------
+
         ax.plot(
             [min_val, max_val],
             [min_val, max_val],
