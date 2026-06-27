@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator
 
 from PureEpsilon.data_loaders import (
     SurfaceEnergyLoader,
@@ -58,7 +59,7 @@ class SurfaceEnergyVisualizer:
     # =========================
     # Publication-Style Parity Plot
     # =========================
-    def plot_parity(self, save_path=None):
+    def plot_parity(self, save_path=None, axis_limits=None):
 
         # -------------------------
         # Metal colors (fixed)
@@ -147,27 +148,35 @@ class SurfaceEnergyVisualizer:
         mae = np.mean(np.abs(all_true - all_pred))
 
         # -------------------------
-        # Axis limits in multiples of 50
+        # Axis limits  <-- ONLY CHANGES ARE HERE
         # -------------------------
         min_val = min(all_true.min(), all_pred.min())
         max_val = max(all_true.max(), all_pred.max())
 
-        lower = 50 * np.floor(min_val / 50)
-        upper = 50 * np.ceil(max_val / 50)
+        padding = 50
+        min_val -= padding
+        max_val += padding
 
-        ax.set_xlim(lower, upper)
-        ax.set_ylim(lower, upper)
+        if axis_limits is not None:
+            min_val, max_val = axis_limits
 
-        # Tick spacing every 50
-        ax.set_xticks(np.arange(lower, upper + 1, 50))
-        ax.set_yticks(np.arange(lower, upper + 1, 50))
+        ax.set_xlim(min_val, max_val)
+        ax.set_ylim(min_val, max_val)
+
+        span = max_val - min_val
+        tick_step = round(span / 5, -1)
+        if tick_step == 0:
+            tick_step = 50
+
+        ax.xaxis.set_major_locator(MultipleLocator(tick_step))
+        ax.yaxis.set_major_locator(MultipleLocator(tick_step))
 
         # -------------------------
         # Parity line
         # -------------------------
         ax.plot(
-            [lower, upper],
-            [lower, upper],
+            [min_val, max_val],
+            [min_val, max_val],
             linestyle="--",
             linewidth=1.0,
             color="black",
