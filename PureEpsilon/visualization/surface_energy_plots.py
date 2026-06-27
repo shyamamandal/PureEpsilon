@@ -153,7 +153,7 @@ class SurfaceEnergyVisualizer:
         min_val = min(all_true.min(), all_pred.min())
         max_val = max(all_true.max(), all_pred.max())
 
-        padding = 50
+        padding = 20
         min_val -= padding
         max_val += padding
 
