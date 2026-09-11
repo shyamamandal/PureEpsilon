@@ -1,3 +1,5 @@
+import math
+
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
@@ -29,9 +31,12 @@ ATOM_COUNTS = {
 class EnergyPerAtomVisualizer:
     """
     Per-atom counterpart of PureEpsilon's EnergyVisualizer. Same data loaders,
-    same metal_colors, same rcParams and axes styling, same legend logic —
-    the only difference is total energies are divided by ATOM_COUNTS[hkl]
-    before plotting, and axis labels/units are updated accordingly.
+    same metal_colors, same rcParams and axes styling, same legend logic --
+    the only differences are:
+      1. Total energies are divided by ATOM_COUNTS[hkl] before plotting, and
+         axis labels/units are updated accordingly.
+      2. MAE is reported in meV/atom (rather than eV/atom), and the in-plot
+         text box also lists the MAE for each individual metal.
     """
 
     def __init__(self, metals=None):
@@ -96,16 +101,65 @@ class EnergyPerAtomVisualizer:
         return np.array(all_true), np.array(all_pred)
 
     # =========================
-    # Compute MAE (per atom)
+    # Per-metal MAE, in meV/atom
     # =========================
-    def compute_mae(self):
-        all_true, all_pred = self._collect_all_data()
-        return np.mean(np.abs(all_true - all_pred))
+    def _per_metal_mae_mev(self):
+        """
+        Returns an OrderedDict-like plain dict {metal: MAE_meV_per_atom},
+        preserving the order of self.metals. Kept as a separate method
+        (rather than folded into plot_parity) so it can also be called
+        independently, e.g. for a results table or a log file.
+        """
+        per_metal = {}
+        for metal in self.metals:
+            true_data = self.true_loader.load(metal)
+            pred_data = self.pred_loader.load(metal)
+
+            if true_data["hkl"] != pred_data["hkl"]:
+                raise ValueError(f"HKL mismatch for {metal}")
+
+            hkl = true_data["hkl"]
+            true_vals = self._to_per_atom(hkl, true_data["total_energy"])
+            pred_vals = self._to_per_atom(hkl, pred_data["predicted_total_energy"])
+
+            mae_ev = np.mean(np.abs(true_vals - pred_vals))
+            per_metal[metal] = mae_ev * 1000.0  # eV -> meV
+
+        return per_metal
 
     # =========================
-    # Publication-Style Parity Plot (per atom)
+    # Compute overall MAE (meV/atom)
     # =========================
-    def plot_parity(self, save_path=None, axis_limits=None):
+    def compute_mae(self):
+        """
+        Returns the overall MAE in meV/atom (unit changed from the previous
+        eV/atom version, since meV is the more natural scale for per-atom
+        DFT vs. predicted-energy errors, which are typically a few to a few
+        tens of meV).
+        """
+        all_true, all_pred = self._collect_all_data()
+        return np.mean(np.abs(all_true - all_pred)) * 1000.0
+
+    # =========================
+    # Publication-Style Parity Plot (per atom, meV MAE)
+    # =========================
+    def plot_parity(self, save_path=None, axis_limits=None, mae_box_ncols=None):
+        """
+        Parameters
+        ----------
+        save_path : str, optional
+            Path to save the figure.
+        axis_limits : (float, float), optional
+            Explicit (min, max) for both axes, in eV/atom (unchanged, since
+            the scatter itself is still plotted in eV/atom -- only the MAE
+            annotation is converted to meV).
+        mae_box_ncols : int, optional
+            Number of columns to use for the per-metal MAE breakdown inside
+            the text box. If None, this follows the same tiering as the
+            legend (<=8 metals -> 1 column, <=16 -> 2, >16 -> 3), so the
+            box scales the same way the legend already does and stays
+            readable regardless of how many metals are plotted.
+        """
 
         # -------------------------
         # Metal colors (fixed) -- identical to EnergyVisualizer
@@ -152,9 +206,10 @@ class EnergyPerAtomVisualizer:
         fig, ax = plt.subplots(figsize=(6, 6))
 
         all_true, all_pred = [], []
+        per_metal_mae_mev = {}
 
         # -------------------------
-        # Scatter per metal (per-atom values)
+        # Scatter per metal (per-atom values), and per-metal MAE
         # -------------------------
         for metal in self.metals:
 
@@ -171,6 +226,11 @@ class EnergyPerAtomVisualizer:
             all_true.extend(true_vals)
             all_pred.extend(pred_vals)
 
+            # meV/atom MAE for this metal alone, computed here (rather than
+            # calling _per_metal_mae_mev separately) so the loaders are only
+            # hit once per metal per plot call.
+            per_metal_mae_mev[metal] = np.mean(np.abs(true_vals - pred_vals)) * 1000.0
+
             ax.scatter(
                 true_vals,
                 pred_vals,
@@ -186,7 +246,7 @@ class EnergyPerAtomVisualizer:
         all_true = np.array(all_true)
         all_pred = np.array(all_pred)
 
-        mae = np.mean(np.abs(all_true - all_pred))
+        mae_mev = np.mean(np.abs(all_true - all_pred)) * 1000.0
 
         # -------------------------
         # Parity line
@@ -235,10 +295,10 @@ class EnergyPerAtomVisualizer:
         ax.yaxis.set_major_locator(MultipleLocator(tick_step))
 
         # -------------------------
-        # Labels (units updated to per-atom)
+        # Labels (axes stay in eV/atom; only the MAE annotation is in meV)
         # -------------------------
-        ax.set_xlabel("DFT Calculated Energy (eV/atom)", fontsize=12)
-        ax.set_ylabel("Model Predicted Energy (eV/atom)", fontsize=12)
+        ax.set_xlabel("DFT Calculated Energy (eV/atom)", fontsize=11)
+        ax.set_ylabel("Model Predicted Energy (eV/atom)", fontsize=11)
 
         # -------------------------
         # Square aspect
@@ -259,17 +319,55 @@ class EnergyPerAtomVisualizer:
         )
 
         # -------------------------
-        # MAE box
+        # MAE box: per-metal breakdown, labeled with units (meV/atom)
         # -------------------------
+        n_metals = len(self.metals)
+
+        # Reuse the same tiering as the legend below, so the breakdown box
+        # widens into more columns exactly when the legend does, keeping
+        # both elements visually consistent as metal count grows.
+        if mae_box_ncols is None:
+            if n_metals <= 8:
+                mae_box_ncols = 1
+            elif n_metals <= 16:
+                mae_box_ncols = 2
+            else:
+                mae_box_ncols = 3
+
+        # Kept in self.metals order (no re-sorting by MAE), so the list
+        # matches whatever order the metals were requested/listed in.
+        metal_lines = [f"{m}: {per_metal_mae_mev[m]:.1f}" for m in self.metals]
+
+        n_lines = len(metal_lines)
+        n_rows = math.ceil(n_lines / mae_box_ncols)
+        columns = [
+            metal_lines[i * n_rows:(i + 1) * n_rows] for i in range(mae_box_ncols)
+        ]
+        for col in columns:
+            col.extend([""] * (n_rows - len(col)))
+
+        col_width = max(len(s) for s in metal_lines) + 3
+        breakdown_lines = [
+            "".join(col[r].ljust(col_width) for col in columns) for r in range(n_rows)
+        ]
+
+        # Header states the units once, since individual lines just show
+        # bare numbers (e.g. "Ti: 12.3") and would otherwise be ambiguous
+        # about whether that's eV or meV.
+        header = "MAE in meV"
+        separator = "-" * min(len(header), col_width * mae_box_ncols)
+        mae_box_text = header + "\n" + separator + "\n" + "\n".join(breakdown_lines)
+
         ax.text(
             0.05,
             0.95,
-            f"MAE = {mae:.3f} eV/atom",
+            mae_box_text,
             transform=ax.transAxes,
             verticalalignment="top",
-            fontsize=9,
+            fontsize=9 if n_metals <= 8 else (8 if n_metals <= 16 else 7),
+            family="monospace",
             bbox=dict(
-                boxstyle="round,pad=0.3",
+                boxstyle="round,pad=0.4",
                 facecolor="white",
                 edgecolor="black",
                 alpha=0.9
@@ -279,8 +377,6 @@ class EnergyPerAtomVisualizer:
         # -------------------------
         # Legend (adaptive) -- identical thresholds
         # -------------------------
-        n_metals = len(self.metals)
-
         if n_metals <= 8:
             ax.legend(
                 loc="center left",
@@ -318,7 +414,7 @@ class EnergyPerAtomVisualizer:
         fig.subplots_adjust(bottom=0.15, left=0.15)
         plt.show()
 
-        return mae
+        return mae_mev
 
 
 # =========================
@@ -326,5 +422,5 @@ class EnergyPerAtomVisualizer:
 # =========================
 if __name__ == "__main__":
     viz = EnergyPerAtomVisualizer(metals=["Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu"])
-    mae = viz.plot_parity("parity_per_atom.pdf")
-    print(f"MAE (per atom): {mae:.4f} eV/atom")
+    mae_mev = viz.plot_parity("parity_per_atom.pdf")
+    print(f"Overall MAE (per atom): {mae_mev:.2f} meV/atom")
