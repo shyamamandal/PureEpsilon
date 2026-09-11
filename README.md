@@ -319,6 +319,18 @@ PureEpsilon.plot("energy_parity", metals="Pt") # Gives parity plot of the desire
 PureEpsilon.plot("energy_parity", metals=["Pt", "Au", "Ni"]) # Gives parity plot of the desired metals with MAE
 ```
 
+The same parity plot on a **per-atom** basis (total energies divided by the number of atoms in each model, with the MAE reported in meV/atom and a per-metal MAE breakdown box) can be visualized using the following setup.
+
+```python
+import PureEpsilon
+
+PureEpsilon.plot("energy_parity_per_atom") # Gives per-atom parity plot with MAE of all metals available in the package
+
+PureEpsilon.plot("energy_parity_per_atom", metals="Pt") # Gives per-atom parity plot of the desired metal with MAE
+
+PureEpsilon.plot("energy_parity_per_atom", metals=["Pt", "Au", "Ni"]) # Gives per-atom parity plot of the desired metals with MAE
+```
+
 The parity plot of DFT calculated surface energis and epsilon-scheme model predicted surface energies can be visualized using the following setup.
 
 ```python
