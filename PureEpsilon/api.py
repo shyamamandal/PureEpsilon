@@ -3,6 +3,7 @@ from .visualization.multi_epsilon_plot import scatter_epsilon_multi
 from .visualization.energy_plots import EnergyVisualizer
 from .visualization.energy_parity_per_atom import EnergyPerAtomVisualizer
 from .visualization.surface_energy_plots import SurfaceEnergyVisualizer
+from .visualization.surface_energy_parity_per_metal import SurfaceEnergyPerMetalVisualizer
 from .data_loaders import EpsilonDataLoader
 
 
@@ -100,6 +101,16 @@ def plot(plot_type, metal=None, metals=None, save_path=None, **kwargs):
 
         viz = SurfaceEnergyVisualizer(metals=metals)
         return viz.compute_mae()
+
+    # -------------------------------------------------
+    # SURFACE ENERGY PARITY (PER-METAL MAE BOX)
+    # -------------------------------------------------
+    if plot_type == "surface_energy_parity_per_metal":
+        if metals is None and metal is not None:
+            metals = metal
+
+        viz = SurfaceEnergyPerMetalVisualizer(metals=metals)
+        return viz.plot_parity(save_path=save_path)
 
     # -------------------------------------------------
     # UNKNOWN (MUST BE LAST)
