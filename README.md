@@ -346,6 +346,21 @@ PureEpsilon.plot("surface_energy_parity", metals="Pt")
 PureEpsilon.plot("surface_energy_parity", metals=["Pt", "Au", "Ni"])
 ```
 
+The same surface-energy parity plot, but with the MAE of each individual metal shown inside the plot (a per-metal breakdown box, in meV/Å²) instead of a single overall MAE, can be visualized using the following setup.
+
+```python
+import PureEpsilon
+
+# All metals
+PureEpsilon.plot("surface_energy_parity_per_metal")
+
+# Single metal
+PureEpsilon.plot("surface_energy_parity_per_metal", metals="Pt")
+
+# Multiple metals
+PureEpsilon.plot("surface_energy_parity_per_metal", metals=["Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu"])
+```
+
 ---
 
 ## Features
