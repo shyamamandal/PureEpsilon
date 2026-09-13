@@ -144,10 +144,10 @@ class SurfaceEnergyPerMetalVisualizer:
         # -------------------------
         plt.rcParams.update({
             "font.family": "sans-serif",
-            "font.size": 10,
-            "axes.labelsize": 12,
-            "xtick.labelsize": 10,
-            "ytick.labelsize": 10,
+            "font.size": 9,
+            "axes.labelsize": 11,
+            "xtick.labelsize": 9,
+            "ytick.labelsize": 9,
             "figure.dpi": 300
         })
 
@@ -238,8 +238,8 @@ class SurfaceEnergyPerMetalVisualizer:
         # -------------------------
         # Labels
         # -------------------------
-        ax.set_xlabel("DFT Surface Energy (meV/Å²)", fontsize=12)
-        ax.set_ylabel("Model Surface Energy (meV/Å²)", fontsize=12)
+        ax.set_xlabel("DFT Surface Energy (meV/Å²)", fontsize=11)
+        ax.set_ylabel("Model Surface Energy (meV/Å²)", fontsize=11)
 
         # -------------------------
         # Square aspect
@@ -300,7 +300,7 @@ class SurfaceEnergyPerMetalVisualizer:
             mae_box_text,
             transform=ax.transAxes,
             verticalalignment="top",
-            fontsize=9 if n_metals <= 8 else (8 if n_metals <= 16 else 7),
+            fontsize=8 if n_metals <= 8 else (7 if n_metals <= 16 else 6),
             family="monospace",
             bbox=dict(
                 boxstyle="round,pad=0.4",
@@ -318,7 +318,7 @@ class SurfaceEnergyPerMetalVisualizer:
                 loc="center left",
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
-                fontsize=12
+                fontsize=11
             )
         elif n_metals <= 16:
             ax.legend(
@@ -326,7 +326,7 @@ class SurfaceEnergyPerMetalVisualizer:
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=2,
-                fontsize=11
+                fontsize=10
             )
         else:
             ax.legend(
@@ -334,7 +334,7 @@ class SurfaceEnergyPerMetalVisualizer:
                 bbox_to_anchor=(1.02, 0.5),
                 frameon=False,
                 ncol=3,
-                fontsize=10
+                fontsize=9
             )
 
         # -------------------------
